@@ -104,3 +104,13 @@ Then I fix what they found, merge everything and rerun the full test suite befor
 1. Are the three directions in Wave 1 right, or do you want to swap one (for example a 3D phone, or a hand-drawn look)?
 2. Any sites whose look you love? A couple of links helps the concept agents a lot.
 3. Keep the current teal and marigold, or should the concepts be free to pick new colors?
+
+## Decision log
+
+**Dec 18, Wave 1 result: the owner picked "Mix A + B + C".**
+
+- **A (Live Switchboard) is the base:** the dark, after-hours look, with the live call card as the hero centerpiece (waveform, transcript, language chip, six-light switchboard, owner notification) and the ScriptMorph headline.
+- **B (Fort Bend at Night) is the world behind it:** a calmer night map as the hero background, kept in sync with the call card (a call arc in the caller's language color lands on Spice Garden). B's six language colors become the site-wide language color system.
+- **C (Kinetic Type) brings the stat moments:** the full-screen 78% height fill and 41.3% width fill, restyled dark, plus the caller-question marquees and C's boldness of scale.
+
+**Wave 2** builds this as a shared system: tokens, `src/lib/fonts.ts`, `src/components/motion/**`, `src/components/ui/**` (including the new SiteHeader, SiteFooter and the assembled LiveHero), `/styleguide` and `docs/DESIGN_SYSTEM.md`. The `src/concepts/**` prototypes stay in place as reference until Wave 3 is done, then get deleted.
