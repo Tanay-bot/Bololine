@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree } from "next/font/google";
+import { fontVariables } from "@/lib/fonts";
 import { site } from "@/lib/site";
 import "./globals.css";
-
-const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin", "latin-ext"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -13,14 +11,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d6e6e",
+  themeColor: "#05060a",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${figtree.variable} antialiased`}>
+    <html lang="en" className={`${fontVariables} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">{children}</body>
     </html>
   );
