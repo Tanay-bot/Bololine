@@ -1,0 +1,138 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - var(--header-h));
+  padding: clamp(136px, 21svh, 190px) 0 56px;
+  overflow: hidden;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(70% 42% at 8% 0%, rgb(255 181 71 / 0.12), transparent 70%),
+    radial-gradient(90% 50% at 50% 120%, rgb(139 123 255 / 0.14), transparent 70%),
+    var(--color-night-950);
+}
+.map {
+  /* On phones the map is a window above the headline; the card covers the rest. */
+  bottom: auto;
+  height: min(100%, 100svh);
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--color-night-950) 0%, rgb(5 6 10 / 0) 22%),
+    radial-gradient(90% 26% at 30% 42%, rgb(5 6 10 / 0.72), transparent 75%),
+    linear-gradient(0deg, var(--color-night-950) 0%, rgb(5 6 10 / 0) 26%);
+}
+
+.grid {
+  position: relative;
+  max-width: var(--container-site);
+  margin: 0 auto;
+  padding: 0 var(--spacing-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+.eyebrow {
+  display: none;
+}
+.h1 {
+  font-size: clamp(2.45rem, 10.4vw, 4.6rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: var(--color-moon);
+  text-shadow: 0 2px 30px rgb(5 6 10 / 0.6);
+}
+.lead {
+  display: block;
+}
+.morph {
+  margin-top: 0.06em;
+}
+.stage {
+  position: relative;
+}
+.note {
+  margin-top: 14px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--color-haze);
+}
+.note strong {
+  color: var(--color-mist);
+  font-weight: 700;
+}
+.lede {
+  font-size: var(--text-lede);
+  line-height: 1.6;
+  color: #c4c9d4;
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+.ledeHot {
+  color: var(--color-glow-amber-soft);
+}
+.ctas {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .eyebrow {
+    display: inline-flex;
+    margin-bottom: 22px;
+  }
+  .ctas {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    padding: 64px 0 72px;
+  }
+  .map {
+    height: 100%;
+  }
+  .shade {
+    background:
+      linear-gradient(180deg, var(--color-night-950) 0%, rgb(5 6 10 / 0) 18%),
+      linear-gradient(90deg, rgb(5 6 10 / 0.9) 0%, rgb(5 6 10 / 0.7) 30%, rgb(5 6 10 / 0) 46%),
+      linear-gradient(0deg, var(--color-night-950) 0%, rgb(5 6 10 / 0) 20%);
+  }
+  .grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(72px, 11vw, 160px);
+    row-gap: 28px;
+  }
+  .copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+  .stage {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .action {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}

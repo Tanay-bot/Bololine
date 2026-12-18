@@ -1,0 +1,181 @@
+/* ---------- ScriptMorph ---------- */
+.morph {
+  display: block;
+}
+.morphBox {
+  position: relative;
+  display: block;
+  height: 1.3em;
+  white-space: nowrap;
+  overflow-x: clip;
+  overflow-clip-margin: 0.2em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.morphText {
+  display: inline-block;
+  transform: scale(var(--fit, 1));
+  transform-origin: 0 60%;
+  transition: transform 0.5s var(--ease-out-expo), color 0.5s;
+  padding-right: 0.12em;
+  color: var(--lang);
+  text-shadow: 0 0 34px color-mix(in oklab, var(--lang) 45%, transparent);
+}
+/* English rests in the teal → amber voice gradient. */
+.morphText[data-lang="en"]:not([data-scrambling]) {
+  background: linear-gradient(92deg, #5eead4 0%, #c9fff3 38%, #ffe1a8 62%, #ffb547 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+.morphText[data-scrambling] {
+  color: var(--lang);
+  text-shadow:
+    0 0 18px var(--lang),
+    0 0 2px rgb(255 255 255 / 0.6);
+}
+.morphText:lang(hi),
+.morphText:lang(ur),
+.morphText:lang(zh),
+.morphMeasure:lang(hi),
+.morphMeasure:lang(ur),
+.morphMeasure:lang(zh) {
+  font-style: normal;
+  font-weight: 650;
+  font-size: 0.8em;
+}
+.morphText:lang(ur) {
+  line-height: 1.7;
+}
+.morphMeasure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+/* ---------- NightMap ---------- */
+.map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Painted before any JS: a dusky county glow, so first paint is already night. */
+  background:
+    radial-gradient(38% 30% at var(--glow-x, 62%) var(--glow-y, 60%), rgb(255 160 70 / 0.16), transparent 70%),
+    radial-gradient(60% 40% at 90% 10%, rgb(255 190 120 / 0.08), transparent 70%),
+    radial-gradient(100% 60% at 50% 110%, rgb(139 123 255 / 0.12), transparent 70%);
+}
+.mapLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.map[data-ready] .mapLayer {
+  opacity: 1;
+}
+.map canvas + canvas {
+  opacity: 1;
+}
+
+.mapTag {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding-left: 18px;
+  transform: translate(0, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    opacity 0.5s ease,
+    left 0.9s var(--ease-out-expo),
+    top 0.9s var(--ease-out-expo);
+}
+.mapTag[data-side="left"] {
+  align-items: flex-end;
+  padding: 0 18px 0 0;
+  transform: translate(-100%, -50%);
+}
+.mapTag[data-side="below"] {
+  align-items: center;
+  padding: 18px 0 0;
+  transform: translate(-50%, 0);
+}
+.mapTag[data-show="false"] {
+  opacity: 0;
+}
+.mapTagName {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-glow-amber-soft);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.9);
+}
+.mapTagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: rgb(6 8 16 / 0.86);
+  border: 1px solid color-mix(in oklab, var(--tag) 70%, transparent);
+  box-shadow: 0 0 24px -4px color-mix(in oklab, var(--tag) 55%, transparent);
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+  --tag: var(--color-glow-amber);
+}
+.mapTag[data-phase="missed"] .mapTagChip {
+  --tag: var(--color-glow-red);
+}
+.mapTag[data-phase="live"] .mapTagChip,
+.mapTag[data-phase="ended"] .mapTagChip {
+  --tag: var(--lang);
+}
+.mapTagChip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tag);
+  box-shadow: 0 0 8px var(--tag);
+}
+.mapTagNative {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--tag);
+}
+.mapTagNative:empty {
+  display: none;
+}
+.mapTagNative:lang(ur) {
+  line-height: 1.5;
+}
+.mapTagStatus {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+.mapTag[data-phase="ring"] .mapTagStatus {
+  color: var(--color-glow-amber-soft);
+}
+.mapTag[data-phase="missed"] .mapTagStatus {
+  color: var(--color-glow-red-soft);
+}
