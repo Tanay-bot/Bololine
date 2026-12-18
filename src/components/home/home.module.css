@@ -1,0 +1,1293 @@
+/* Home page. Every scroll effect here is CSS scroll-driven (zero JS).
+   The defaults are the finished, still state: that is what browsers without
+   view timelines, and people who prefer reduced motion, see. */
+
+/* 0 = dark, 1 = lit. Registered so it can animate; defaults to lit. */
+@property --hl {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@keyframes hl-on {
+  from {
+    --hl: 0;
+  }
+  to {
+    --hl: 1;
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Off-screen sections skip style and layout until they come near, so the
+   hero's live call stays cheap on phones. */
+.cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--cis, 1200px);
+}
+
+/* ======================================================================
+   Hero stage: sinks back as the language sheet slides over it.
+   ====================================================================== */
+.heroStage {
+  position: relative;
+  z-index: 0;
+  transform-origin: 50% 0%;
+}
+@keyframes recede {
+  to {
+    transform: translateY(24%) scale(0.9);
+    opacity: 0.2;
+  }
+}
+
+/* ======================================================================
+   Language wall (the sheet)
+   ====================================================================== */
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -36px;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background:
+    radial-gradient(90% 26rem at 50% 0%, rgb(159 182 255 / 0.07), transparent 70%),
+    var(--color-night-950);
+  box-shadow: 0 -40px 90px -10px rgb(0 0 0 / 0.95);
+  padding: clamp(4rem, 12vw, 8.5rem) 0 0;
+  overflow: clip;
+}
+/* The spectrum hairline along the top edge, and its glow. */
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-lang-en) 12%,
+    var(--color-lang-hi) 28%,
+    var(--color-lang-ur) 44%,
+    var(--color-lang-es) 60%,
+    var(--color-lang-vi) 76%,
+    var(--color-lang-zh) 88%,
+    transparent
+  );
+}
+.sheet::after {
+  height: 46px;
+  top: -10px;
+  filter: blur(22px);
+  opacity: 0.45;
+}
+
+.wallGrid {
+  max-width: var(--container-site);
+  margin: 0 auto;
+  padding: 0 var(--spacing-gutter) clamp(2rem, 6vw, 4rem);
+  display: grid;
+  gap: clamp(3rem, 8vw, 4.5rem);
+}
+.spectrumText {
+  background: linear-gradient(
+    95deg,
+    var(--color-lang-hi),
+    var(--color-lang-es) 35%,
+    var(--color-lang-zh) 70%,
+    var(--color-lang-ur)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+.bolo {
+  margin-top: 1.5rem;
+  font-size: 15px;
+  color: var(--color-haze);
+}
+.bolo :global(.accent) {
+  font-size: 1.35em;
+  color: var(--color-glow-amber-soft);
+}
+.bolo [lang="hi"],
+.bolo [lang="ur"] {
+  color: var(--color-mist);
+  font-weight: 600;
+}
+
+.wall {
+  position: relative;
+  view-timeline-name: --home-wall;
+}
+/* The phone line: a dim wire with the lit part drawn over it. */
+.trunk {
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: calc(-1 * clamp(2rem, 6vw, 4rem));
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.07);
+}
+.trunk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: top;
+  background: linear-gradient(
+    180deg,
+    var(--color-lang-en),
+    var(--color-lang-hi) 20%,
+    var(--color-lang-ur) 38%,
+    var(--color-lang-es) 56%,
+    var(--color-lang-vi) 74%,
+    var(--color-lang-zh) 92%,
+    var(--color-glow-amber)
+  );
+  box-shadow: 0 0 12px rgb(255 255 255 / 0.25);
+}
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  --c: color-mix(in oklab, var(--lang) calc(var(--hl) * 100%), var(--color-haze));
+  position: relative;
+  isolation: isolate;
+  padding: 0 0 0 38px;
+}
+.row + .row {
+  margin-top: clamp(3.25rem, 13vw, 5.5rem);
+}
+.jack {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in oklab, var(--lang) calc(var(--hl) * 100%), var(--color-night-500));
+  background: color-mix(in oklab, var(--lang) calc(var(--hl) * 100%), var(--color-night-950));
+  box-shadow:
+    0 0 0 calc(var(--hl) * 5px) color-mix(in oklab, var(--lang) 18%, transparent),
+    0 0 calc(var(--hl) * 26px) color-mix(in oklab, var(--lang) calc(var(--hl) * 80%), transparent);
+}
+.rowMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-kicker);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 20px;
+  color: var(--c);
+}
+.rowMeta > span:first-child {
+  opacity: 0.75;
+}
+/* The wire from the jack, drawn as the line lights. */
+.rowMeta::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  min-width: 24px;
+  background: linear-gradient(90deg, var(--lang), transparent);
+  transform-origin: left;
+  transform: scaleX(var(--hl));
+  opacity: var(--hl);
+}
+.rowNative {
+  font-family: var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px !important;
+}
+.rowLine {
+  margin-top: 10px;
+  font-size: clamp(1.75rem, 7.6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--c);
+  text-shadow: 0 0 calc(var(--hl) * 42px) color-mix(in oklab, var(--lang) calc(var(--hl) * 45%), transparent);
+}
+.rowLine:lang(hi),
+.rowLine:lang(ur),
+.rowLine:lang(zh) {
+  letter-spacing: 0;
+}
+.rowLine:lang(ur) {
+  line-height: 1.9;
+  font-weight: 700;
+}
+/* A giant native name behind each line, in its colour. */
+.ghost {
+  position: absolute;
+  z-index: -1;
+  left: 38px;
+  right: 0;
+  overflow: hidden;
+  text-align: right;
+  top: 50%;
+  translate: 0 -46%;
+  font-size: clamp(5.5rem, 30vw, 13rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--lang);
+  opacity: calc(var(--hl) * 0.075);
+  pointer-events: none;
+  user-select: none;
+}
+.ghost:lang(ur) {
+  line-height: 1.4;
+}
+
+/* ======================================================================
+   Ring bridge
+   ====================================================================== */
+.bridge {
+  position: relative;
+  padding: clamp(1rem, 4vw, 2rem) 0 clamp(5rem, 16vw, 9rem);
+  overflow: clip;
+  background: radial-gradient(70% 40% at 20% 100%, rgb(255 77 106 / 0.12), transparent 70%);
+}
+.bridgeGrid {
+  max-width: var(--container-site);
+  margin: 0 auto;
+  padding: 0 var(--spacing-gutter);
+}
+.bridgeCol {
+  position: relative;
+  padding-left: 38px;
+  view-timeline-name: --home-bridge;
+}
+.bridgeWire {
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: calc(-1 * clamp(5rem, 16vw, 9rem));
+  width: 2px;
+  background: rgb(255 255 255 / 0.07);
+}
+.bridgeWire::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  background: linear-gradient(180deg, var(--color-glow-amber), var(--color-glow-amber) 45%, var(--color-glow-red) 70%, var(--color-glow-red));
+  box-shadow: 0 0 14px rgb(255 77 106 / 0.6);
+}
+.bridgeKicker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 3rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-kicker);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-glow-amber-soft);
+}
+.bridgeDot {
+  position: absolute;
+  left: -38px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-glow-amber);
+  box-shadow: 0 0 0 5px rgb(255 181 71 / 0.18), 0 0 26px var(--color-glow-amber);
+}
+.bridgeDot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--color-glow-amber);
+  animation: var(--animate-ping-slow);
+}
+.rings {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ring,
+.missed {
+  --hl: 1;
+  display: block;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.ring {
+  font-size: clamp(3.6rem, 19vw, 10rem);
+  color: color-mix(in oklab, var(--color-glow-amber) calc(var(--hl) * 100%), var(--color-haze));
+  text-shadow: 0 0 calc(var(--hl) * 60px) rgb(255 181 71 / calc(var(--hl) * 0.45));
+  /* A wobble that settles as it lights: the phone buzzing on the counter. */
+  translate: calc(sin(var(--hl) * 31rad) * (1 - var(--hl)) * 14px) 0;
+}
+.ring:nth-child(2) {
+  margin-left: 0.5em;
+}
+.ring:nth-child(3) {
+  margin-left: 1em;
+}
+.missed {
+  margin-top: 0.4em;
+  font-size: clamp(2.5rem, 12.5vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: color-mix(in oklab, var(--color-glow-red) calc(var(--hl) * 100%), var(--color-haze));
+  text-shadow: 0 0 calc(var(--hl) * 70px) rgb(255 77 106 / calc(var(--hl) * 0.55));
+  text-wrap: balance;
+}
+
+/* ======================================================================
+   Benefits
+   ====================================================================== */
+.benefits {
+  list-style: none;
+  padding: 0;
+  margin: clamp(3rem, 8vw, 4.5rem) 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.benefit {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius-card);
+  padding: 14px 14px 30px;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgb(255 255 255 / 0.05), transparent 60%),
+    var(--color-night-800);
+  box-shadow: var(--shadow-card);
+}
+.benefit > h3,
+.benefit > p {
+  padding: 0 14px;
+}
+.benefitArt {
+  position: relative;
+  min-height: 236px;
+  border-radius: calc(var(--radius-card) - 8px);
+  padding: 18px;
+  background:
+    radial-gradient(80% 70% at 50% 110%, rgb(94 234 212 / 0.1), transparent 70%),
+    var(--color-night-950);
+  border: 1px solid rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+.artCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+/* Let the "Language detected" chip wrap on very narrow phones. */
+.artCenter > span:first-child {
+  max-width: 100%;
+  white-space: normal;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+  border-radius: 18px;
+}
+@media (max-width: 359px) {
+  .benefitArt {
+    padding: 12px;
+  }
+  .logRow {
+    gap: 8px;
+    padding: 8px;
+  }
+}
+.artBadge {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+}
+
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.logRow {
+  --hl: 1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px 9px 12px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.035);
+  border: 1px solid rgb(255 255 255 / 0.06);
+}
+.logTime {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-haze);
+  white-space: nowrap;
+}
+.logWho {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.logName {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-moon);
+}
+.logLang {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lang);
+  line-height: 1.5 !important;
+}
+.logStatus {
+  position: relative;
+  display: grid;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.logMissed,
+.logAnswered {
+  grid-area: 1 / 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  text-align: center;
+}
+.logMissed {
+  color: var(--color-glow-red-soft);
+  background: rgb(255 77 106 / 0.12);
+  border: 1px solid rgb(255 77 106 / 0.4);
+  opacity: calc(1 - var(--hl));
+}
+.logAnswered {
+  color: var(--color-glow-teal-soft);
+  background: rgb(94 234 212 / 0.1);
+  border: 1px solid rgb(94 234 212 / 0.38);
+  opacity: var(--hl);
+  scale: calc(0.8 + var(--hl) * 0.2);
+}
+
+.chipCloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 330px;
+}
+.replies {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+}
+.replies > span {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.replyYes {
+  background: var(--color-glow-teal);
+  color: var(--color-night-950);
+  box-shadow: var(--shadow-glow-teal);
+}
+.replyNo {
+  border: 1px solid rgb(255 255 255 / 0.15);
+  color: var(--color-moon);
+  background: rgb(255 255 255 / 0.04);
+}
+
+/* ======================================================================
+   Hear it
+   ====================================================================== */
+.hearGrid {
+  display: grid;
+  gap: clamp(2.5rem, 7vw, 4rem);
+}
+.stage {
+  position: relative;
+  margin-top: 2.5rem;
+  height: 120px;
+  view-timeline-name: --home-stage;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.strands {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  height: 100%;
+  overflow: visible;
+}
+.strand {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.75;
+  mix-blend-mode: screen;
+  translate: calc(var(--i) * -2%) 0;
+}
+.stageFlat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.library {
+  border-radius: var(--radius-panel);
+  padding: 22px 16px 18px;
+  background:
+    radial-gradient(120% 50% at 50% 0%, rgb(255 255 255 / 0.06), transparent 60%),
+    linear-gradient(180deg, rgb(18 22 32 / 0.82), rgb(10 12 18 / 0.92));
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow: var(--shadow-card);
+}
+.libraryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 6px 14px;
+}
+.tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.track {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 14px 6px;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+}
+.trackNo {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--lang);
+}
+.trackName {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.trackNative {
+  align-self: flex-start;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-moon);
+  line-height: 1.4;
+}
+.trackNative:lang(ur) {
+  line-height: 1.6 !important;
+}
+.trackEn {
+  font-size: 13px;
+  color: var(--color-haze);
+}
+.soon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* A flat line with a soft glint travelling along it: waiting for audio. */
+.soonLine {
+  position: relative;
+  width: clamp(44px, 14vw, 120px);
+  height: 2px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--lang) 55%, transparent) 0 3px, transparent 3px 7px);
+  overflow: hidden;
+}
+@media (max-width: 419px) {
+  .soonLine {
+    display: none;
+  }
+  .track {
+    grid-template-columns: 26px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .soon {
+    grid-column: 2;
+  }
+}
+.soonText {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lang);
+  white-space: nowrap;
+}
+.libraryNote {
+  margin-top: 12px;
+  padding: 14px 6px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-mist);
+}
+
+/* The real player (only when a clip exists). */
+.player {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.trackLive {
+  grid-template-columns: 26px minmax(0, 1fr);
+}
+.play {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lang);
+  color: var(--color-night-950);
+  box-shadow: 0 0 30px -6px var(--lang);
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+.play:active {
+  transform: scale(0.92);
+}
+.play svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+.playTrack {
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.1);
+  overflow: hidden;
+}
+.playBar {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+  background: var(--lang);
+  box-shadow: 0 0 12px var(--lang);
+}
+.playTime {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-haze);
+  font-variant-numeric: tabular-nums;
+}
+.transcript {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: none;
+  gap: 8px;
+}
+.transcript[data-open] {
+  display: grid;
+}
+.transcript li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.03);
+  color: var(--color-haze);
+  transition:
+    color var(--dur-base),
+    background-color var(--dur-base);
+}
+.transcript li[data-past] {
+  color: var(--color-mist);
+}
+.transcript li[data-on] {
+  color: var(--color-moon);
+  background: color-mix(in oklab, var(--lang) 12%, transparent);
+}
+.lineWho {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-haze);
+}
+.lineTrans {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--color-haze);
+}
+
+/* ======================================================================
+   How it works
+   ====================================================================== */
+.howHead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.howLink {
+  align-self: flex-start;
+}
+.how {
+  position: relative;
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+  view-timeline-name: --home-how;
+}
+.howLine {
+  position: absolute;
+  left: 21px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: linear-gradient(180deg, rgb(94 234 212 / 0.5), rgb(255 181 71 / 0.5));
+}
+.howPulse {
+  position: absolute;
+  left: -4px;
+  top: 100%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 12px 3px var(--color-glow-teal),
+    0 0 40px 8px rgb(94 234 212 / 0.4);
+  translate: 0 -50%;
+}
+.howSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2.5rem;
+}
+.howStep {
+  position: relative;
+  padding-left: 68px;
+}
+.howNode {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--color-night-800);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 0 0 6px var(--color-night-950);
+  color: var(--color-glow-teal-soft);
+}
+.howNode svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.howNo {
+  font-family: var(--font-mono);
+  font-size: var(--text-kicker);
+  letter-spacing: 0.14em;
+  color: var(--color-glow-amber-soft);
+}
+
+/* ======================================================================
+   Industries
+   ====================================================================== */
+.marquee {
+  margin: clamp(2rem, 6vw, 3.5rem) 0 clamp(1.5rem, 5vw, 3rem);
+}
+.inds {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.ind {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 15rem;
+  padding: 22px 22px 20px;
+  border-radius: var(--radius-card);
+  background: var(--color-night-800);
+  border: 1px solid color-mix(in oklab, var(--lang) 22%, transparent);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform var(--dur-base) var(--ease-out-expo),
+    border-color var(--dur-base);
+}
+.ind::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -30%;
+  top: -40%;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--lang) 24%, transparent), transparent 65%);
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+}
+.ind:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--lang) 55%, transparent);
+}
+.ind:hover::before {
+  transform: scale(1.25);
+}
+.indTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.indLang {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--lang);
+}
+.indArrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  color: var(--color-moon);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+.ind:hover .indArrow {
+  background: var(--lang);
+  color: var(--color-night-950);
+}
+.indName {
+  margin-top: 1.25rem;
+  font-size: var(--text-display-md);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--color-moon);
+}
+.indQuote {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.indOrig {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--lang);
+}
+.indTrans {
+  font-size: 14px;
+  color: var(--color-mist);
+}
+.indMore {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-kicker);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-haze);
+}
+
+/* ======================================================================
+   Pricing teaser
+   ====================================================================== */
+.priceCard {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-panel);
+  padding: clamp(1.75rem, 6vw, 4rem);
+  background:
+    radial-gradient(70% 90% at 100% 100%, rgb(255 181 71 / 0.13), transparent 65%),
+    radial-gradient(60% 70% at 0% 0%, rgb(94 234 212 / 0.08), transparent 60%),
+    var(--color-night-900);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.priceSheen {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 60% 70% at 80% 60%, #000, transparent 75%);
+}
+.priceGrid {
+  display: grid;
+  gap: 2.5rem;
+}
+.priceList {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.priceList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-mist);
+}
+.priceList li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-glow-teal);
+  box-shadow: 0 0 10px var(--color-glow-teal);
+}
+.priceSide {
+  align-self: end;
+}
+.priceCtas {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+/* ======================================================================
+   Waitlist
+   ====================================================================== */
+.wlGrid {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+}
+.wlNext {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  counter-reset: none;
+}
+.wlNext li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  color: var(--color-mist);
+}
+.wlNext li span {
+  font-family: var(--font-mono);
+  font-size: var(--text-kicker);
+  letter-spacing: 0.14em;
+  color: var(--color-glow-amber-soft);
+}
+.wlPanel {
+  position: relative;
+  border-radius: var(--radius-panel);
+  padding: clamp(1.1rem, 4vw, 2.25rem);
+  background:
+    radial-gradient(100% 50% at 50% 0%, rgb(94 234 212 / 0.08), transparent 60%),
+    var(--color-night-800);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow: var(--shadow-card), var(--shadow-glow-teal);
+}
+
+/* ======================================================================
+   Closer
+   ====================================================================== */
+.closer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(92svh, 56rem);
+  display: grid;
+  place-items: center;
+  padding: clamp(6rem, 16vw, 10rem) var(--spacing-gutter);
+  text-align: center;
+}
+.closerMap {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.6;
+}
+.closerShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--color-night-950) 0%, rgb(5 6 10 / 0.2) 30%, rgb(5 6 10 / 0.2) 70%, var(--color-night-950) 100%),
+    radial-gradient(60% 50% at 50% 50%, rgb(5 6 10 / 0.75), transparent 80%);
+}
+.closerInner {
+  max-width: 54rem;
+}
+
+/* ======================================================================
+   Wider screens
+   ====================================================================== */
+@media (min-width: 640px) {
+  .benefit {
+    padding: 16px 16px 34px;
+  }
+  .inds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .howHead {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .howLink {
+    align-self: auto;
+    flex: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sheet {
+    margin-top: -48px;
+  }
+  .wallGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .wallHead {
+    position: sticky;
+    top: calc(var(--header-h) + 14vh);
+  }
+  .rows {
+    padding-top: 0.5rem;
+  }
+  .rowLine {
+    font-size: clamp(2.4rem, 3.4vw, 3.9rem);
+  }
+  .bridgeGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+  .bridgeCol {
+    grid-column: 2;
+  }
+  .benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .benefitArt {
+    min-height: 280px;
+  }
+  .hearGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .library {
+    padding: 26px 22px 22px;
+  }
+  .how {
+    margin-top: 5rem;
+  }
+  .howLine {
+    left: 22px;
+    right: 22px;
+    top: 21px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, rgb(94 234 212 / 0.5), rgb(255 181 71 / 0.5));
+  }
+  .howPulse {
+    left: 100%;
+    top: -4px;
+    translate: -50% 0;
+  }
+  .howSteps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+  .howStep {
+    padding: 72px 0 0;
+  }
+  .inds {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ind {
+    min-height: 20rem;
+  }
+  .priceGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 4rem;
+  }
+  .wlGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+  .wlCopy {
+    position: sticky;
+    top: calc(var(--header-h) + 8vh);
+    align-self: start;
+  }
+}
+
+/* ======================================================================
+   Scroll-driven motion (only where supported, only with motion allowed)
+   ====================================================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The hero sinks back while its bottom edge leaves the screen. */
+    .heroStage {
+      animation: recede linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* The line draws itself down the wall, its tip at mid-screen. */
+    .trunk::after {
+      animation: grow-y linear both;
+      animation-timeline: --home-wall;
+      animation-range: cover 52vh cover calc(100% - 48vh);
+    }
+    /* Each language lights as the tip reaches its jack. */
+    .row {
+      animation: hl-on linear both;
+      animation-timeline: view();
+      animation-range: cover calc(52vh - 30px) cover calc(52vh + 70px);
+    }
+
+    .bridgeWire::after {
+      animation: grow-y linear both;
+      animation-timeline: --home-bridge;
+      animation-range: cover 52vh cover calc(100% + 30vh);
+    }
+    .ring,
+    .missed {
+      animation: hl-on linear both;
+      animation-timeline: view();
+      animation-range: cover calc(55vh - 20px) cover calc(55vh + 90px);
+    }
+
+    /* Missed → Answered, one row after another. */
+    .logRow {
+      animation: hl-on linear both;
+      animation-timeline: view();
+      animation-range: cover calc(68vh - var(--i) * 26px) cover calc(72vh - var(--i) * 26px + 24px);
+    }
+
+    /* The six strands drift as the stage scrolls past. */
+    .strands {
+      animation: drift linear both;
+      animation-timeline: --home-stage;
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* A signal travels down (or along) the how-it-works line. */
+    .howPulse {
+      animation: pulse-y linear both;
+      animation-timeline: --home-how;
+      animation-range: cover 30vh cover calc(100% - 10vh);
+    }
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-38%);
+  }
+}
+@keyframes pulse-y {
+  from {
+    top: 0%;
+  }
+  to {
+    top: 100%;
+  }
+}
+@keyframes pulse-x {
+  from {
+    left: 0%;
+  }
+  to {
+    left: 100%;
+  }
+}
+@media (min-width: 1024px) {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .howPulse {
+        animation-name: pulse-x;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bridgeDot::after {
+    animation: none;
+    opacity: 0;
+  }
+}
