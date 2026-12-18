@@ -294,7 +294,8 @@ const REPORT = [
   { label: "Calls answered", w: 92 },
   { label: "After-hours calls", w: 58 },
   { label: "Missed calls texted back", w: 34 },
-  { label: "Requests taken", w: 66 },
+  { label: "Bookings and orders taken", w: 66 },
+  { label: "Top questions", w: 48 },
 ];
 
 export function SceneReport(props: SceneProps) {

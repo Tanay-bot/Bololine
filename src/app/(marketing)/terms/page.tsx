@@ -74,7 +74,7 @@ export default function TermsPage() {
           body: (
             <p>
               AI can make mistakes. Every call has a transcript in your dashboard so you can check what was said. If you
-              spot a problem, tell us and we’ll fix it quickly.
+              spot a problem, tell us and we’ll fix it.
             </p>
           ),
         },

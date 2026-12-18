@@ -110,7 +110,7 @@ export function CallerHears() {
             </span>
           </div>
           <h3>A quick, friendly pickup</h3>
-          <p>Within two rings, a greeting that names your business, in English, then an offer in your customers’ main other language.</p>
+          <p>Within two rings of reaching BoloLine, a greeting that names your business, in English, then an offer in your customers’ main other language.</p>
         </li>
         <li className={p.beat}>
           <div className={p.beatArt}>
@@ -153,7 +153,7 @@ export function CallerHears() {
 
 /* ---------- What you get ---------- */
 
-const REPORT_LINES = ["Calls answered", "After-hours calls", "Missed calls texted back", "Requests taken"];
+const REPORT_LINES = ["Calls answered", "After-hours calls", "Missed calls texted back", "Bookings and orders taken", "Top questions"];
 
 export function YouGet() {
   return (
@@ -224,7 +224,7 @@ export function YouGet() {
             </ul>
           </div>
           <h3>A monthly report</h3>
-          <p>Calls answered, after-hours calls, missed calls texted back and requests taken, on the first of each month.</p>
+          <p>Calls answered, after-hours calls, missed calls texted back, bookings and orders taken, and your callers’ top questions. Texted or emailed to you on the first of each month.</p>
         </li>
       </ul>
       <p className="mt-6">

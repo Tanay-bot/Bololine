@@ -31,7 +31,8 @@ export default function PrivacyPage() {
             <p>
               When you fill in our waitlist or demo form, we save your business name and type, your name, phone number,
               email, the languages your customers speak, the best time to visit and any note you write. We use it only
-              to contact you about BoloLine. We don’t sell it.
+              to contact you about BoloLine. We don’t sell it. To block spam, we also keep a scrambled (hashed) code made
+              from your internet address, never the address itself.
             </p>
           ),
         },

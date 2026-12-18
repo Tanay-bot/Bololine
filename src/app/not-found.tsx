@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/ui/SiteHeader";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "This page didn’t pick up, but BoloLine always does.",
+  description: "This page didn’t pick up, but BoloLine picks up.",
 };
 
 // Outside the (marketing) layout, so it brings its own night shell.

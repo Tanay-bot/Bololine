@@ -84,7 +84,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Can I change my hours or prices later?",
-    a: "Yes. Update them in your dashboard, or text us, and BoloLine uses the new information on the next call.",
+    a: "Yes. Update them in your dashboard, or tell our team, and BoloLine uses the new information on the next call.",
     example: <ExChanges />,
     label: "In your dashboard",
     tint: "var(--color-glow-teal)",

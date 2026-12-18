@@ -54,7 +54,7 @@ export function IncludedReceipt({ items }: { items: readonly string[] }) {
           </div>
         </dl>
         <p className={p.rFoot} aria-hidden="true">
-          ✱ Every missed call, answered ✱
+          ✱ Missed calls, answered ✱
         </p>
       </div>
     </div>

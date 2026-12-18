@@ -27,7 +27,7 @@ export function MissedPage() {
             Error 404 · missed call
           </p>
           <h1 id="nf-title" className="display text-display-xl mt-5 text-balance text-moon">
-            This page didn’t pick up… <em className="text-voice">but BoloLine always does.</em>
+            This page didn’t pick up… <em className="text-voice">but BoloLine picks up.</em>
           </h1>
           <p className="mt-5 max-w-prose text-pretty text-lede text-mist">
             The link may be old, or the page has moved. Your customers’ calls won’t get lost like this.

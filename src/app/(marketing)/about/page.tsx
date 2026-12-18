@@ -37,7 +37,7 @@ export default function AboutPage() {
             </h1>
             <p className="mt-6 max-w-prose text-pretty text-lede text-mist">
               We’re a team of students from {site.area}. We grew up around businesses like yours, and we built BoloLine
-              so they never lose a customer just because the phone rang at the wrong time, or in the wrong language.
+              so they stop losing customers just because the phone rang at the wrong time, or in the wrong language.
             </p>
           </div>
           <LanguageChorus />
@@ -70,7 +70,7 @@ export default function AboutPage() {
       <StoryCta
         title={
           <>
-            Let’s answer <em>every</em> call.
+            Let’s answer <em>your</em> calls.
           </>
         }
         lede={`We’re setting up our first ${site.pricing.foundingSpots} founding businesses in person. Call the demo line, or tell us about yours.`}

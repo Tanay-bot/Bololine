@@ -30,7 +30,7 @@ export function OwnerNotification({
       </div>
       <div className="min-w-0 flex-1">
         <p className={s.noticeApp}>
-          <span>BOLOLINE</span>
+          <span>Text · BoloLine</span>
           <span>{time}</span>
         </p>
         <p className={s.noticeTitle}>{title}</p>

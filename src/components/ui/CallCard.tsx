@@ -260,7 +260,7 @@ export function CallCard({
                   const afterDetect = detectedBeat >= 0 && i > detectedBeat;
                   const label =
                     b.who === "agent" ? (
-                      <>BoloLine{afterDetect && <> · speaking {call.langName}</>}</>
+                      <>BoloLine{afterDetect && <> · in {call.langName}, shown in English</>}</>
                     ) : (
                       <>
                         Caller

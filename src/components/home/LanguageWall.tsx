@@ -20,7 +20,7 @@ export function LanguageWall() {
         <div className={s.wallHead}>
           <p className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            Six lines, always open
+            Six languages, one line
           </p>
           <h2 id="languages-title" className="display mt-5 text-balance text-display-lg text-moon">
             {words.join(" ")} <em className={s.spectrumText}>{last}.</em>

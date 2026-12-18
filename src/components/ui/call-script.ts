@@ -58,8 +58,8 @@ export const DEMO_CALLS: DemoCall[] = [
     {
       business: "Spice Garden",
       place: "Sugar Land, TX",
-      clock: "9:47 PM",
-      scene: "The kitchen is closing up.",
+      clock: "6:47 PM",
+      scene: "Dinner rush. Nobody can grab the phone.",
       notice: { title: "New pickup order request", detail: "Priya, 2 butter chicken, 4 garlic naan, 7:30 PM" },
       shop: "spice-garden",
     },

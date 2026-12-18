@@ -40,7 +40,7 @@ export const STEPS: Step[] = [
     title: "Your missed calls forward to BoloLine",
     body: "You keep the number your customers already know. We turn on conditional call forwarding, so calls you don’t answer, or that come in while the line is busy, go to BoloLine. You can also list the BoloLine number as your after-hours line.",
     facts: ["No answer → BoloLine", "Busy → BoloLine", "Optional after-hours line"],
-    clock: "Fri · 7:12 PM",
+    clock: "Fri · 6:47 PM",
     log: "Rings out at the counter, forwards",
   },
   {
@@ -49,9 +49,9 @@ export const STEPS: Step[] = [
     short: "Answer",
     kicker: "Six languages, one line",
     title: "It answers in your customer’s language",
-    body: `It picks up within two rings and greets the caller with your business name in English, then offers your customers’ main other language. If the caller speaks ${otherList}, it switches. It says early on that it’s an AI assistant, and it answers only from your info.`,
-    facts: ["Picks up within two rings", "Says it’s an AI assistant", "Never makes things up"],
-    clock: "Fri · 7:12 PM",
+    body: `Once the call reaches BoloLine, it picks up within two rings and greets the caller with your business name in English, then offers your customers’ main other language. If the caller speaks ${otherList}, it switches. It says early on that it’s an AI assistant, and it answers only from your info.`,
+    facts: ["Picks up within two rings", "Says it’s an AI assistant", "Never makes up prices"],
+    clock: "Fri · 6:47 PM",
     log: `Answered, switches to ${LANGUAGES.find((l) => l.code === "hi")!.name}`,
   },
   {

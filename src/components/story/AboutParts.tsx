@@ -57,7 +57,7 @@ export function BoloMeaning() {
             </div>
           </dl>
           <p className="mt-6 max-w-prose text-lede text-mist">
-            That’s the whole idea: your customers speak, and someone always answers. In their language, at the hour they
+            That’s the whole idea: your customers speak, and someone answers. In their language, at the hour they
             call, even when your hands are full.
           </p>
         </div>
@@ -84,8 +84,8 @@ export function WhyWeBuilt() {
             />
             <div className="mt-6 max-w-prose space-y-4 text-lede text-mist">
               <p>
-                {site.area.split(",")[0]} is one of the most diverse places in the country. We hear it every day: at
-                school, at the grocery store, at the restaurants our families love.
+                More than 4 in 10 people in {site.area.split(",")[0]} speak a language other than English at home. We hear it
+                every day: at school, at the grocery store, at the restaurants our families love.
               </p>
               <p>
                 Many of those restaurants, salons, auto shops and tutoring centers are run by families who are busy doing
@@ -118,7 +118,7 @@ export function WhyWeBuilt() {
               The phone rings. <em>Nobody</em> can grab it.
             </>
           }
-          lede="Every business has these minutes. The call goes to voicemail, and most people don’t leave one. They call the next place."
+          lede="Every business has these minutes. The call goes to voicemail, and the customer may just call the next place."
         />
         <ul className={a.moments}>
           {DEMO_CALLS.map((c) => (
@@ -135,6 +135,9 @@ export function WhyWeBuilt() {
             </li>
           ))}
         </ul>
+        <p className="mt-4">
+          <Badge>Illustration</Badge>
+        </p>
         <p className={a.quote}>
           <strong>{missedStat.value}</strong> {missedStat.text} <span>Source: {missedStat.source}</span>
         </p>

@@ -8,7 +8,7 @@ import s from "./ui.module.css";
  */
 export function PhoneFrame({
   children,
-  time = "9:47",
+  time = "6:47",
   lockscreen = false,
   date = "Tuesday",
   className = "",

@@ -28,7 +28,7 @@ export const INDUSTRIES: Industry[] = [
   {
     slug: "restaurants",
     name: "Restaurants",
-    title: "The lunch rush can’t wait. Neither can your callers.",
+    title: "The dinner rush can’t wait. Neither can your callers.",
     intro:
       "When the kitchen is slammed and nobody can grab the phone, BoloLine answers, tells callers your hours and menu, and takes pickup order requests for you to confirm.",
     pains: [
@@ -45,7 +45,7 @@ export const INDUSTRIES: Industry[] = [
       "Can I order two butter chicken plates for pickup at 7?",
     ],
     takes: [
-      { label: "Pickup order requests", detail: "Items, pickup time and name. You confirm by text. No payment on the phone." },
+      { label: "Pickup order requests", detail: "Items, pickup time and name. You confirm from your dashboard. No payment on the phone." },
       { label: "Catering and party questions", detail: "Taken as a message with the date, head count and callback number." },
       { label: "Messages", detail: "Anything else, with the caller’s name, number, language and reason." },
     ],
@@ -55,7 +55,7 @@ export const INDUSTRIES: Industry[] = [
       lines: [
         {
           who: "agent",
-          text: "Thanks for calling Spice Garden in Sugar Land! I’m the restaurant’s AI assistant. Hindi ke liye, Hindi mein boliye.",
+          text: "Thanks for calling Spice Garden in Sugar Land! This is a BoloLine demo, and I’m the restaurant’s AI assistant. Hindi ke liye, Hindi mein boliye.",
         },
         {
           who: "caller",
@@ -70,7 +70,7 @@ export const INDUSTRIES: Industry[] = [
         },
       ],
       afterCall:
-        "The owner gets a text: “New pickup order request from Priya, (281) 555-0142: 2 butter chicken, 4 garlic naan, 7:30 PM.” Priya gets a confirmation text in Hindi.",
+        "The owner gets a text: “New pickup order request from Priya, (281) 555-0142: 2 butter chicken, 4 garlic naan, 7:30 PM.” Priya gets a text in Hindi saying her request was received, and another in Hindi once the owner confirms it.",
     },
   },
   {

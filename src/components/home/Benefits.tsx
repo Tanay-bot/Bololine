@@ -24,7 +24,7 @@ export function Benefits() {
             So BoloLine <em className="text-voice">picks up.</em>
           </>
         }
-        lede="A receptionist that never takes a day off, speaks your customers’ language, and only says what you’ve told it."
+        lede="A receptionist that picks up when you can’t, speaks your customers’ language, and only says what you’ve told it."
       />
 
       <ul className={s.benefits}>
@@ -68,7 +68,7 @@ export function Benefits() {
           </div>
           <h3 className="mt-7 text-display-md text-moon">Speaks their language</h3>
           <p className="mt-3 text-mist">
-            It tells callers up front that it’s an AI assistant, then talks with them in the language they speak, and switches when they do.
+            It tells callers up front that it’s an AI assistant, then talks with them in English, Hindi, Urdu, Spanish, Vietnamese or Mandarin, and switches when they do.
           </p>
         </Reveal>
 
@@ -80,14 +80,14 @@ export function Benefits() {
               meta={`${booking.business} · caller spoke ${booking.langName}`}
             />
             <div className={s.replies} aria-hidden="true">
-              <span className={s.replyYes}>Confirm</span>
+              <span className={s.replyYes}>Open dashboard</span>
               <span className={s.replyNo}>Call back</span>
             </div>
           </div>
           <h3 className="mt-7 text-display-md text-moon">You stay in charge</h3>
           <p className="mt-3 text-mist">
             It answers only from your hours, menu and prices, and takes a message when it doesn’t know. Every request texts you, and you
-            confirm.
+            confirm it from your dashboard.
           </p>
         </Reveal>
       </ul>

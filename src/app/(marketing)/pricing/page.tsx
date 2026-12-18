@@ -86,7 +86,7 @@ export default function PricingPage() {
               Pricing · one plan
             </p>
             <h1 id="pricing-title" className="display text-display-xl mt-5 text-balance text-moon">
-              One simple plan. <em className="text-voice">Every language.</em>
+              One simple plan. <em className="text-voice">Six languages.</em>
             </h1>
             <p className="mx-auto mt-5 max-w-prose text-pretty text-lede text-mist">
               No contracts, no per-call fees, no surprises.
