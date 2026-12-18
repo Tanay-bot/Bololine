@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { INDUSTRIES } from "@/lib/industries";
 import { NAV } from "@/lib/site";
+import { HeaderBehavior } from "./HeaderBehavior";
 import { Logo } from "./Logo";
 import s from "./ui.module.css";
 
@@ -21,7 +22,8 @@ export function SiteHeader({ current }: { current?: string }) {
   const aria = (href: string) => (current === href ? ("page" as const) : undefined);
 
   return (
-    <header className={s.header}>
+    <header className={s.header} data-site-header>
+      <HeaderBehavior />
       <div className={s.headerInner}>
         <Link href="/" aria-label="BoloLine home" className="rounded-lg">
           <Logo />

@@ -55,7 +55,8 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
   const mountedAt = useRef(0);
   const urlWantsDemo = useSyncExternalStore(noopSubscribe, demoInUrl, () => false);
   const [demoChoice, setDemoChoice] = useState<boolean | null>(null);
-  const wantsDemo = demoChoice ?? (defaultWantsDemo || urlWantsDemo);
+  const wantsDemo =
+    demoChoice ?? (defaultWantsDemo || urlWantsDemo || (state.status === "error" && !!state.values?.wants_demo));
   const thanksRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const [live, setLive] = useState<Live>({ name: "", langs: [], done: 0 });
@@ -84,6 +85,9 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
   }
 
   const err = state.status === "error" ? (state.fieldErrors ?? {}) : {};
+  // Typed values sent back with an error. With JavaScript the inputs keep their
+  // own values; without it, the page re-renders and these refill the form.
+  const v = state.status === "error" ? state.values : undefined;
   const field = (name: string) => ({
     name,
     id: `wl-${name}`,
@@ -169,6 +173,7 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
           <input
             {...field("business_name")}
             required
+            defaultValue={v?.business_name}
             autoComplete="organization"
             placeholder="e.g. Spice Garden"
             className={s.input}
@@ -195,6 +200,7 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
                   name="business_type"
                   value={t.value}
                   required
+                  defaultChecked={v?.business_type === t.value}
                   id={i === 0 ? "wl-business_type" : undefined}
                   className={s.srInput}
                 />
@@ -235,6 +241,7 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
                   type="checkbox"
                   name="languages"
                   value={l.code}
+                  defaultChecked={v?.languages.includes(l.code)}
                   aria-invalid={err.languages ? true : undefined}
                   className={s.srInput}
                 />
@@ -268,7 +275,7 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
             <label htmlFor="wl-owner_name" className={s.label}>
               Your name
             </label>
-            <input {...field("owner_name")} required autoComplete="name" className={s.input} />
+            <input {...field("owner_name")} required defaultValue={v?.owner_name} autoComplete="name" className={s.input} />
             {errorText("owner_name")}
           </div>
           <div className={s.field}>
@@ -280,6 +287,7 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
               type="tel"
               inputMode="tel"
               required
+              defaultValue={v?.phone}
               pattern="[^0-9]*(?:[0-9][^0-9]*){10,11}"
               autoComplete="tel"
               placeholder="(281) 555-0123"
@@ -292,7 +300,7 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
           <label htmlFor="wl-email" className={s.label}>
             Email <span className={s.optional}>(optional)</span>
           </label>
-          <input {...field("email")} type="email" autoComplete="email" className={s.input} />
+          <input {...field("email")} type="email" defaultValue={v?.email} autoComplete="email" className={s.input} />
           {errorText("email")}
         </div>
       </fieldset>
@@ -321,7 +329,7 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
                 type="radio"
                 name="best_time"
                 value=""
-                defaultChecked
+                defaultChecked={!v?.best_time}
                 id="wl-best_time"
                 className={s.srInput}
               />
@@ -333,6 +341,7 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
                   type="radio"
                   name="best_time"
                   value={t.value}
+                  defaultChecked={v?.best_time === t.value}
                   className={s.srInput}
                 />
                 <span>{t.label}</span>
@@ -349,6 +358,7 @@ export function WaitlistForm({ source, defaultWantsDemo = false }: { source: str
           <textarea
             {...field("note")}
             rows={3}
+            defaultValue={v?.note}
             placeholder="e.g. We miss a lot of calls during the lunch rush."
             className={`${s.input} ${s.textarea}`}
           />

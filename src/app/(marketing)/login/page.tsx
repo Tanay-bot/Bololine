@@ -21,7 +21,7 @@ const HOW = [
 export default function LoginPage() {
   return (
     <section aria-labelledby="login-title" className={`${s.loginHero} relative isolate`}>
-      <div className="mx-auto grid w-full max-w-site items-center gap-14 px-gutter lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-site grid-cols-[minmax(0,1fr)] items-center gap-14 px-gutter lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <p className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />

@@ -198,6 +198,8 @@
   font-weight: 900;
   line-height: 0.85;
   letter-spacing: -0.06em;
+  /* keeps the clipped gradient from shaving the last glyph */
+  padding-right: 0.08em;
   background: linear-gradient(92deg, var(--color-lang-hi), var(--color-lang-es) 45%, var(--color-lang-zh));
   -webkit-background-clip: text;
   background-clip: text;
@@ -223,6 +225,10 @@
   .why {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 4rem;
+  }
+  /* the stat sits in the narrower column here, so size it to the screen */
+  .statNum {
+    font-size: clamp(4.5rem, 9vw, 9.5rem);
   }
 }
 

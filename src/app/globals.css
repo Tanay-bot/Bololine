@@ -177,6 +177,9 @@ details > summary::-webkit-details-marker {
   html {
     scroll-behavior: auto;
   }
+  .eyebrow-dot {
+    animation: none;
+  }
 }
 
 /* ============================================================================

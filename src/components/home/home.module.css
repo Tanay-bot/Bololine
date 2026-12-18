@@ -34,6 +34,11 @@
   content-visibility: auto;
   contain-intrinsic-size: auto var(--cis, 1200px);
 }
+/* Keyboard users get every section laid out for real, so focus scrolls to the
+   right place (HeaderBehavior sets data-kbd on the first Tab press). */
+:global(html[data-kbd]) .cv {
+  content-visibility: visible;
+}
 
 /* ======================================================================
    Hero stage: sinks back as the language sheet slides over it.
@@ -213,7 +218,6 @@
   opacity: var(--hl);
 }
 .rowNative {
-  font-family: var(--font-sans);
   text-transform: none;
   letter-spacing: 0;
   font-size: 13px;

@@ -94,21 +94,26 @@ The phone side will work like this, and this section will get exact steps when i
 ## Project layout
 
 ```
-src/app/(marketing)/   public website pages
-src/app/api/track/     page-view and demo-tap counter (cookie-free)
-src/components/        shared UI (header, waitlist form, call button…)
-src/lib/site.ts        site settings: demo number, pricing, stats
-src/lib/options.ts     languages + taglines (need native-speaker review), form options
-src/lib/industries.ts  industry page content and sample calls
-src/lib/waitlist-*.ts  waitlist validation and the server action
+src/app/(marketing)/       public website pages (layout adds the night-theme header and footer)
+src/app/styleguide/        internal design manual (noindex): every component and effect
+src/app/api/track/         page-view and demo-tap counter (cookie-free)
+src/components/ui/         design system: buttons, call card, live hero, header, footer…
+src/components/motion/     animation pieces: script morph, waveform, night map, stat fills…
+src/components/home|industry|story|conversion/   page-specific sections
+src/components/WaitlistForm.tsx   the waitlist / demo form (client side)
+src/lib/site.ts            site settings: demo number, pricing, stats
+src/lib/options.ts         languages + taglines (need native-speaker review), form options
+src/lib/industries.ts      industry page content and sample calls
+src/lib/waitlist-*.ts      waitlist validation and the server action
+src/lib/fonts.ts           the site's three web fonts
 src/instrumentation-client.ts  sends page views and demo taps
-supabase/migrations/   database SQL
-docs/BUILD_PLAN.md     milestones, risks, open decisions
+supabase/migrations/       database SQL
+docs/BUILD_PLAN.md         milestones, risks, open decisions
+docs/SWARM_PLAN.md         how the website redesign was built, and the decisions made
+docs/DESIGN_SYSTEM.md      rules for building new pages in the same style
+docs/REVIEW_CHECKLIST.md   what the team must check before launch
 ```
 
-## Content the team must check before launch
+## Before launch
 
-- **Non-English lines:** the five taglines in `src/lib/options.ts` (set `reviewed: true` once a native speaker approves each) and the caller lines in `src/lib/industries.ts`.
-- **About page:** add team entries to the `TEAM` list in `src/app/(marketing)/about/page.tsx` (only people who agreed).
-- **Privacy and Terms:** drafts, to be reviewed by an adult.
-- **Audio samples:** add clips to `public/audio/` and list them in `src/components/HearIt.tsx` after Milestone 2.
+See [`docs/REVIEW_CHECKLIST.md`](docs/REVIEW_CHECKLIST.md): native-speaker review of every non-English line, claims only the team can confirm, and the settings to fill in (`NEXT_PUBLIC_SITE_URL`, `TEAM_EMAIL`, `DEMO_PHONE_NUMBER`). Audio samples go in `public/audio/` and are listed in `src/components/home/samples.ts`.

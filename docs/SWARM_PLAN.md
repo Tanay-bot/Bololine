@@ -114,3 +114,18 @@ Then I fix what they found, merge everything and rerun the full test suite befor
 - **C (Kinetic Type) brings the stat moments:** the full-screen 78% height fill and 41.3% width fill, restyled dark, plus the caller-question marquees and C's boldness of scale.
 
 **Wave 2** builds this as a shared system: tokens, `src/lib/fonts.ts`, `src/components/motion/**`, `src/components/ui/**` (including the new SiteHeader, SiteFooter and the assembled LiveHero), `/styleguide` and `docs/DESIGN_SYSTEM.md`. The `src/concepts/**` prototypes stay in place as reference until Wave 3 is done, then get deleted.
+
+**Dec 19, Waves 3 and 4 complete.** Four page agents built Home, the industry pages, the story pages (How it works, About, FAQ) and the conversion pages (Pricing, Get started, Login, Privacy, Terms, 404). Two checker agents reviewed them.
+- The spec check found copy problems, now fixed: the Spice Garden timing, the demo disclosure in the greeting, owners confirming from the dashboard, and overstatements.
+- QA found layout and behaviour bugs, now fixed:
+  - the industry call card overflowed on phones
+  - `/login` overflowed at 320px
+  - menus stayed open after navigating
+  - the demo button was below the first phone screen
+  - the no-JavaScript form lost typed values
+  - the language cards and the About stat were clipped
+  - keyboard focus landed in the wrong place on Home
+  - the headline's ScriptMorph could loop on resize
+- The Wave 1 prototypes and the old cream components are deleted.
+- Final mobile Lighthouse (median of 3, production build): performance 91–95 on every page, accessibility 100, best practices 100. The SEO score is 63 only on the deliberately noindexed login, privacy and terms pages.
+- Items only the team can check are in `docs/REVIEW_CHECKLIST.md`.

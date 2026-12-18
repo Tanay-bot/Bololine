@@ -79,8 +79,26 @@
 .ledeHot {
   color: var(--color-glow-amber-soft);
 }
+/* Phones and tablets: the demo button comes right after the headline, so it's
+   on the first screen; the call card follows, then the lede. Desktop restores
+   the two-column layout below. */
+.copy {
+  order: 1;
+}
+.action {
+  display: contents;
+}
 .ctas {
-  margin-top: 26px;
+  order: 2;
+}
+.stage {
+  order: 3;
+}
+.lede {
+  order: 4;
+}
+.ctas {
+  margin-top: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -132,7 +150,15 @@
     align-self: center;
   }
   .action {
+    display: block;
     grid-column: 1;
     grid-row: 2;
+  }
+  .copy,
+  .stage {
+    order: 0;
+  }
+  .ctas {
+    margin-top: 26px;
   }
 }

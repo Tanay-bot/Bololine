@@ -71,7 +71,14 @@ export function ScriptMorph({
         el.style.setProperty("--fit", String(Math.min(1, (outer.clientWidth - 6) / Math.max(1, m.getBoundingClientRect().width))));
       };
       fitFirst();
-      const ro = new ResizeObserver(fitFirst);
+      // Only re-fit when the available width really changes: --fit can change
+      // the box's own size, and re-fitting on that would loop forever.
+      let lastW = outer.clientWidth;
+      const ro = new ResizeObserver(() => {
+        if (Math.abs(outer.clientWidth - lastW) < 1) return;
+        lastW = outer.clientWidth;
+        fitFirst();
+      });
       ro.observe(outer);
       return () => ro.disconnect();
     }
@@ -87,7 +94,11 @@ export function ScriptMorph({
     };
     computeFits();
     el.style.setProperty("--fit", String(fits[0]));
+    // Only re-fit when the available width really changes (see above).
+    let lastW = outer.clientWidth;
     const ro = new ResizeObserver(() => {
+      if (Math.abs(outer.clientWidth - lastW) < 1) return;
+      lastW = outer.clientWidth;
       computeFits();
       el.style.setProperty("--fit", String(fits[idx]));
     });

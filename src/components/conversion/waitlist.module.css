@@ -608,13 +608,16 @@
 }
 .jackText {
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-width: 0;
+  /* room for the L1–L6 channel label in the corner */
+  padding-right: 14px;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 .jackNative {
-  white-space: nowrap;
-  font-size: clamp(15.5px, 4.5vw, 18px);
+  font-size: clamp(14px, 4.2vw, 18px);
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--color-moon);

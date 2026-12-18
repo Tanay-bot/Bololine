@@ -52,4 +52,17 @@ export type WaitlistInput = z.infer<typeof waitlistSchema>;
 export type WaitlistState =
   | { status: "idle" }
   | { status: "success"; ownerName: string }
-  | { status: "error"; message: string; fieldErrors?: Partial<Record<string, string>> };
+  | { status: "error"; message: string; fieldErrors?: Partial<Record<string, string>>; values?: WaitlistValues };
+
+/** What the person typed, sent back with an error so the form can refill itself without JavaScript. */
+export type WaitlistValues = {
+  business_name: string;
+  business_type: string;
+  owner_name: string;
+  phone: string;
+  email: string;
+  languages: string[];
+  best_time: string;
+  note: string;
+  wants_demo: boolean;
+};
