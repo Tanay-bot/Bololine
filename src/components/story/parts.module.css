@@ -1,0 +1,584 @@
+/* Supporting sections for the story pages (/how-it-works, /about, /faq). */
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+}
+.heroGlow {
+  position: absolute;
+  inset: -10% 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 45% at 85% 10%, rgb(255 181 71 / 0.14), transparent 70%),
+    radial-gradient(45% 40% at 10% 80%, rgb(94 234 212 / 0.1), transparent 70%);
+}
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---------- Step rail ---------- */
+.rail {
+  position: relative;
+  margin-top: clamp(2.25rem, 6vw, 3.5rem);
+}
+.rail ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rail li {
+  --tint: var(--color-glow-teal);
+}
+.rail li[data-n="1"] {
+  --tint: var(--color-glow-amber);
+}
+.rail li[data-n="2"] {
+  --tint: var(--color-glow-red);
+}
+.rail li[data-n="3"] {
+  --tint: var(--color-lang-hi);
+}
+.rail a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 8.5rem;
+  padding: 1rem 1rem 1.1rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 100% 0%, color-mix(in oklab, var(--tint) 16%, transparent), transparent 70%),
+    rgb(17 20 30 / 0.85);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  transition:
+    transform var(--dur-base) var(--ease-out-expo),
+    border-color var(--dur-fast);
+}
+.rail a:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--tint) 55%, transparent);
+}
+.rail b {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2.6rem;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--tint);
+}
+.railShort {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-haze);
+}
+.railTitle {
+  margin-top: 0.25rem;
+  font-weight: 750;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: var(--color-moon);
+  text-wrap: balance;
+}
+.railLine {
+  display: none;
+}
+.railShort span {
+  display: none;
+}
+@media (min-width: 768px) {
+  .railShort span {
+    display: inline;
+  }
+}
+@media (min-width: 768px) {
+  .rail ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .rail a {
+    min-height: 11rem;
+    padding: 1.25rem;
+  }
+  .rail b {
+    font-size: 3.6rem;
+  }
+  .railTitle {
+    font-size: 1.1rem;
+  }
+  /* the call's path: a line under the four tiles with a travelling spark */
+  .railLine {
+    display: block;
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: -1.1rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-glow-amber), var(--color-glow-red) 33%, var(--color-lang-hi) 66%, var(--color-glow-teal));
+    opacity: 0.55;
+    border-radius: 2px;
+  }
+  .railLine i {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 10px #fff,
+      0 0 22px var(--color-glow-teal);
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .railLine i {
+    animation: travel 5s var(--ease-soft) infinite;
+  }
+}
+@keyframes travel {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 8px);
+    opacity: 0;
+  }
+}
+
+/* ---------- What your caller hears ---------- */
+.beats {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  list-style: none;
+  padding: 0;
+  counter-reset: beat;
+}
+.beat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.4rem;
+  border-radius: var(--radius-card);
+  background: rgb(17 20 30 / 0.8);
+  border: 1px solid rgb(255 255 255 / 0.07);
+  counter-increment: beat;
+}
+.beat::before {
+  content: "0" counter(beat);
+  position: absolute;
+  top: 1.1rem;
+  right: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-haze);
+}
+.beat h3 {
+  margin-top: 1.1rem;
+  font-size: var(--text-display-sm);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  color: var(--color-moon);
+}
+.beat > p {
+  margin-top: 0.4rem;
+  color: var(--color-mist);
+  line-height: 1.55;
+}
+.beatArt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 7.5rem;
+  padding: 0.9rem;
+  border-radius: 1.1rem;
+  background: rgb(5 6 10 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.05);
+}
+.beatArt > div {
+  max-width: 100%;
+}
+.mark {
+  color: inherit;
+  background: linear-gradient(transparent 58%, rgb(94 234 212 / 0.35) 58%);
+  padding: 0 0.1em;
+}
+.rings {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.rings i {
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1.5px solid rgb(255 181 71 / 0.55);
+  background: rgb(255 181 71 / 0.08);
+}
+.rings i::after {
+  content: "";
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: var(--color-glow-amber);
+  box-shadow: 0 0 12px var(--color-glow-amber);
+}
+.rings b {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--color-night-950);
+  background: var(--color-glow-teal);
+  box-shadow: var(--shadow-glow-teal);
+}
+.source {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--color-glow-teal-soft);
+}
+.urgent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: var(--color-moon);
+}
+@media (min-width: 768px) {
+  .beats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .beat {
+    padding: 1.5rem;
+  }
+}
+@media (min-width: 1200px) {
+  .beats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .beatArt {
+    min-height: 12rem;
+  }
+}
+
+/* ---------- What you get ---------- */
+.gets {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  list-style: none;
+  padding: 0;
+}
+.get {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.5rem;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgb(255 255 255 / 0.05), transparent 60%),
+    rgb(17 20 30 / 0.85);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+.get h3 {
+  margin-top: 1.25rem;
+  font-size: var(--text-display-sm);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+.get > p {
+  margin-top: 0.4rem;
+  color: var(--color-mist);
+  line-height: 1.55;
+}
+.getArt {
+  min-height: 11rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(80% 60% at 20% 0%, rgb(255 181 71 / 0.12), transparent 70%),
+    radial-gradient(80% 60% at 100% 100%, rgb(94 234 212 / 0.1), transparent 70%),
+    #07080d;
+  border: 1px solid rgb(255 255 255 / 0.06);
+}
+.dash {
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+.dashHead,
+.reportHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-haze);
+}
+.dash ul {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.dash li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.8rem;
+  background: rgb(255 255 255 / 0.035);
+  font-size: 0.8125rem;
+}
+.dash li > span:first-child {
+  font-size: 0.8125rem;
+}
+.dashWhat {
+  font-weight: 700;
+  color: var(--color-moon);
+  line-height: 1.25;
+  min-width: 0;
+}
+.dashWhat small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--color-haze);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dashAct {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  color: var(--color-night-950);
+  background: var(--color-glow-teal);
+}
+.report {
+  justify-content: flex-start;
+  gap: 0.8rem;
+}
+.reportHead {
+  justify-content: flex-start;
+  gap: 0.75rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-sans);
+}
+.reportHead b {
+  display: block;
+  font-size: 1rem;
+  color: var(--color-moon);
+}
+.cal {
+  display: grid;
+  place-items: end center;
+  width: 2.6rem;
+  height: 2.8rem;
+  padding-bottom: 0.35rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(var(--color-glow-red) 0 32%, var(--color-moon) 32%);
+}
+.cal small {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--color-night-950);
+}
+.report ul {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.report li span {
+  font-size: 0.8125rem;
+  color: var(--color-mist);
+}
+.report li b {
+  display: block;
+  margin-top: 0.25rem;
+  height: 6px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.06);
+}
+.report li b i {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-glow-teal), var(--color-glow-amber));
+}
+@media (min-width: 900px) {
+  .gets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .getArt {
+    min-height: 15rem;
+  }
+}
+
+/* ---------- CTA ---------- */
+.cta {
+  position: relative;
+  padding: clamp(1rem, 4vw, 2rem) 0;
+}
+
+/* ---------- Hero call log (desktop only) ---------- */
+.heroSplit {
+  display: grid;
+  gap: 2.5rem;
+  align-items: end;
+}
+.log {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .heroSplit {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+  .log {
+    display: block;
+    position: relative;
+    padding: 1.4rem 1.5rem 1.3rem;
+    border-radius: var(--radius-card);
+    background:
+      radial-gradient(90% 60% at 100% 0%, rgb(255 154 60 / 0.12), transparent 70%),
+      rgb(13 15 22 / 0.88);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    box-shadow: var(--shadow-card);
+    transform: rotate(1.2deg);
+  }
+}
+.logHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.logBiz {
+  margin-top: 0.9rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-moon);
+}
+.logBiz small {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-haze);
+}
+.log ol {
+  position: relative;
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.2rem 0 0;
+  padding: 0 0 0 1.25rem;
+  list-style: none;
+}
+.log ol::before {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(var(--color-glow-amber), var(--color-glow-red) 30%, var(--color-lang-hi) 55%, var(--color-glow-teal));
+  border-radius: 2px;
+}
+.log li {
+  --c: var(--color-glow-teal);
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.6rem minmax(0, 1fr);
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--color-moon);
+}
+.log li[data-n="1"] {
+  --c: var(--color-glow-amber);
+}
+.log li[data-n="2"] {
+  --c: var(--color-glow-red);
+}
+.log li[data-n="3"] {
+  --c: var(--color-lang-hi);
+}
+.log li::before {
+  content: "";
+  position: absolute;
+  left: -1.2rem;
+  top: 0.3rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+.log time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-mist);
+  white-space: nowrap;
+}
+.logFoot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgb(255 255 255 / 0.12);
+  font-size: 0.8125rem;
+  color: var(--color-mist);
+}

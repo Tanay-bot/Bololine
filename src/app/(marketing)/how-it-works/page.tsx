@@ -1,59 +1,51 @@
 import type { Metadata } from "next";
-import { CtaBand } from "@/components/CtaBand";
-import { HowItWorksSteps } from "@/components/HowItWorksSteps";
-import { PageHero, Section } from "@/components/Section";
+import { CallLog, CallerHears, StepRail, StoryCta, YouGet } from "@/components/story/HowParts";
+import { ScrollStory } from "@/components/story/ScrollStory";
+import { DEMO_CALLS } from "@/components/ui/call-script";
+import p from "@/components/story/parts.module.css";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "We set BoloLine up in person, your missed calls forward to it, it answers in your customer’s language, and you get texts and a monthly report.",
+  description:
+    "We set BoloLine up in person, your missed calls forward to it, it answers in your customer’s language, and you get texts and a monthly report. Follow one call, step by step.",
 };
 
 export default function HowItWorksPage() {
   return (
     <>
-      <PageHero
-        eyebrow="How it works"
-        title="Four steps, and we do the hard part"
-        intro={<p>You don’t install anything or change your number. We come to you, set it up together, and stay on call if you need changes.</p>}
-      />
-      <Section>
-        <div className="max-w-3xl">
-          <HowItWorksSteps detail="long" />
+      <section className={p.hero} aria-labelledby="hiw-title">
+        <span className={p.heroGlow} aria-hidden="true" />
+        <div className="mx-auto w-full max-w-site px-gutter">
+          <div className={p.heroSplit}>
+          <div>
+          <p className="eyebrow">
+            <span className="eyebrow-dot [--dot:var(--color-glow-amber)]" aria-hidden="true" />
+            How it works · 4 steps
+          </p>
+          <h1 id="hiw-title" className="display mt-5 max-w-4xl text-balance text-display-xl text-moon">
+            Four steps. <em className="text-voice">We do</em> the hard part.
+          </h1>
+          <p className="mt-6 max-w-prose text-pretty text-lede text-mist">
+            You don’t install anything or change your number. Scroll to follow one call to {DEMO_CALLS[0].business}, our
+            demo restaurant, from the setup visit to the owner’s monthly report.
+          </p>
+          </div>
+          <CallLog />
+          </div>
+          <StepRail />
+          <p className="mt-10 text-sm text-haze md:mt-12">
+            In a hurry?{" "}
+            <a href="#caller-hears" className="link-glow">
+              Skip to what callers hear
+            </a>
+          </p>
         </div>
-      </Section>
+      </section>
 
-      <Section eyebrow="On every call" title="What your caller hears" className="bg-sand">
-        <ul className="grid max-w-4xl gap-4 sm:grid-cols-2">
-          {[
-            ["A quick, friendly pickup", "Within two rings, a greeting that names your business, in English, then an offer in your customers’ main other language."],
-            ["An honest introduction", "Early in the call it says it is an AI assistant for your business."],
-            ["Real answers, never made up", "Hours, address, menu or services, prices and policies, only from what you gave us. If it doesn’t know, it says so and takes a message."],
-            ["A short, polite call", "It keeps calls brief. If the caller asks for a person or it’s urgent, it takes a message marked urgent and texts you right away."],
-          ].map(([title, body]) => (
-            <li key={title} className="rounded-2xl bg-white p-5">
-              <h3 className="text-lg font-bold">{title}</h3>
-              <p className="mt-1 text-ink-soft">{body}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section eyebrow="After every call" title="What you get">
-        <ul className="grid max-w-4xl gap-4 sm:grid-cols-3">
-          {[
-            ["A text for every request", "Name, number and a one-line English summary for each message, booking or order."],
-            ["A dashboard", "Every call with its language, length, outcome, summary and full transcript. Confirm or decline requests with one tap."],
-            ["A monthly report", "Calls answered, after-hours calls, missed calls texted back and requests taken, on the first of each month."],
-          ].map(([title, body]) => (
-            <li key={title} className="rounded-2xl border border-ink/10 bg-white p-5">
-              <h3 className="text-lg font-bold">{title}</h3>
-              <p className="mt-1 text-ink-soft">{body}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <CtaBand />
+      <ScrollStory skipTo="caller-hears" />
+      <CallerHears />
+      <YouGet />
+      <StoryCta />
     </>
   );
 }

@@ -1,0 +1,448 @@
+/* /faq: native <details>, so it all works without JavaScript. */
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 60rem;
+}
+.item {
+  border-radius: var(--radius-card);
+  background: rgb(17 20 30 / 0.7);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  transition:
+    background var(--dur-base),
+    border-color var(--dur-base),
+    box-shadow var(--dur-base);
+}
+.item:hover {
+  border-color: rgb(255 255 255 / 0.16);
+}
+.item[open] {
+  background:
+    radial-gradient(70% 50% at 0% 0%, color-mix(in oklab, var(--tint, var(--color-glow-teal)) 10%, transparent), transparent 70%),
+    rgb(17 20 30 / 0.95);
+  border-color: color-mix(in oklab, var(--tint, var(--color-glow-teal)) 35%, transparent);
+  box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.9);
+}
+.summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4.25rem;
+  padding: 0.9rem 1.1rem 0.9rem 1.2rem;
+  cursor: pointer;
+  border-radius: var(--radius-card);
+}
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-haze);
+}
+.q {
+  font-size: clamp(1.0625rem, 2.4vw, 1.3rem);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--color-moon);
+}
+.plus {
+  position: relative;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  transition:
+    transform var(--dur-base) var(--ease-spring),
+    background var(--dur-base);
+}
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  border-radius: 2px;
+  background: var(--color-moon);
+}
+.plus::after {
+  transform: rotate(90deg);
+}
+.item[open] .plus {
+  transform: rotate(135deg);
+  background: var(--tint, var(--color-glow-teal));
+  border-color: transparent;
+}
+.item[open] .plus::before,
+.item[open] .plus::after {
+  background: var(--color-night-950);
+}
+.body {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0 1.2rem 1.4rem;
+}
+.answer {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-mist);
+  max-width: 38rem;
+  text-wrap: pretty;
+}
+.example {
+  position: relative;
+  padding: 1.1rem;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(80% 60% at 100% 0%, color-mix(in oklab, var(--tint, var(--color-glow-teal)) 10%, transparent), transparent 70%),
+    #07080d;
+  border: 1px solid rgb(255 255 255 / 0.06);
+}
+.exLabel {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-haze);
+}
+@media (min-width: 900px) {
+  .summary {
+    padding: 1.1rem 1.4rem 1.1rem 1.6rem;
+    gap: 1.25rem;
+  }
+  .body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    padding: 0 1.6rem 1.75rem 4.1rem;
+    gap: 2rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item[open] .body {
+    animation: open 0.5s var(--ease-out-expo);
+  }
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- examples ---------- */
+.exCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.mark {
+  color: inherit;
+  background: linear-gradient(transparent 55%, rgb(94 234 212 / 0.38) 55%);
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 2.25rem;
+}
+.wave i {
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(var(--color-glow-teal), var(--color-glow-amber));
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item[open] .wave i {
+    animation: wave 1.1s ease-in-out calc(var(--i) * -0.13s) infinite alternate;
+  }
+}
+@keyframes wave {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.branch {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
+}
+.node {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--color-moon);
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.14);
+}
+.forks {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  padding-top: 1.1rem;
+}
+.forks::before {
+  /* the split */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 1.1rem;
+  border: 1.5px solid rgb(255 255 255 / 0.2);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+.fork {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  text-align: center;
+  --c: var(--color-glow-teal);
+  background: color-mix(in oklab, var(--c) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--c) 40%, transparent);
+}
+.fork[data-tone="amber"] {
+  --c: var(--color-glow-amber);
+}
+.forkIf {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+.forkThen {
+  font-weight: 750;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--color-moon);
+}
+.flow {
+  display: grid;
+  gap: 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.flow li {
+  --c: var(--color-glow-teal);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--color-moon);
+  background: color-mix(in oklab, var(--c) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--c) 40%, transparent);
+}
+.flow li[data-tone="amber"] {
+  --c: var(--color-glow-amber);
+}
+.flow li[data-tone="red"] {
+  --c: var(--color-glow-red);
+}
+.flow li + li::before {
+  content: "";
+  position: absolute;
+  left: 1.6rem;
+  top: -1.15rem;
+  height: 1.1rem;
+  border-left: 2px dashed rgb(255 255 255 / 0.25);
+}
+.flowIcon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 50%;
+  color: var(--color-night-950);
+  background: var(--c);
+}
+.flowIcon svg {
+  width: 1rem;
+  height: 1rem;
+}
+.flowMark {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0 0 0 1.5rem;
+  margin: 0;
+  counter-reset: t;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: linear-gradient(var(--color-glow-amber), var(--color-glow-teal));
+}
+.timeline li {
+  position: relative;
+  font-weight: 650;
+  font-size: 0.9375rem;
+  color: var(--color-moon);
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -1.4rem;
+  top: 0.3rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-night-950);
+  border: 2px solid var(--color-glow-teal);
+}
+.total {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--color-mist);
+}
+.total b {
+  color: var(--color-glow-amber-soft);
+}
+.price {
+  transform-origin: 0 0;
+}
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.actions span {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--color-moon);
+  border: 1px solid rgb(255 255 255 / 0.16);
+}
+.actions span[data-tone="teal"] {
+  color: var(--color-night-950);
+  background: var(--color-glow-teal);
+  border-color: transparent;
+}
+.sms {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.smsBubble {
+  max-width: 22rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1.2rem 1.2rem 1.2rem 0.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-moon);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+.smsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+.smsHead span {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.stop {
+  font-size: 0.875rem;
+  color: var(--color-mist);
+}
+.stop b {
+  font-family: var(--font-mono);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.4rem;
+  color: var(--color-glow-red-soft);
+  border: 1px solid rgb(255 77 106 / 0.5);
+}
+.edit {
+  display: grid;
+  gap: 0.6rem;
+}
+.editRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.9rem;
+  font-weight: 700;
+  color: var(--color-moon);
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+.editPen {
+  color: var(--color-glow-amber);
+}
+.editState {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  color: var(--color-night-950);
+  background: var(--color-glow-teal);
+}
+.editArrow {
+  font-size: 0.9375rem;
+  color: var(--color-glow-teal-soft);
+  padding-left: 0.4rem;
+}
+
+/* ---------- still have a question ---------- */
+.ask {
+  margin-top: 2.5rem;
+  max-width: 56rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-card);
+  border: 1px dashed rgb(255 255 255 / 0.16);
+}
