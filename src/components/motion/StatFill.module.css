@@ -1,0 +1,269 @@
+/* StatFill: the pinned full-screen stat. Defaults are the finished state. */
+
+.pin {
+  --p: 1;
+  --f: 1;
+  --pad: var(--spacing-gutter);
+  --fill: var(--color-glow-red);
+  --fill-ink: var(--color-night-950);
+  position: relative;
+  isolation: isolate;
+}
+.pin[data-tone="languages"] {
+  --fill: linear-gradient(
+    90deg,
+    var(--color-lang-hi) 0%,
+    var(--color-lang-ur) 25%,
+    var(--color-lang-es) 50%,
+    var(--color-lang-vi) 75%,
+    var(--color-lang-zh) 100%
+  );
+}
+.pin[data-tone="teal"] {
+  --fill: linear-gradient(180deg, #8ff5e4, var(--color-glow-teal));
+}
+.pin[data-tone="missed"] {
+  --fill: linear-gradient(180deg, #ff6680 0%, #ff4d6a 30%, #f03a5a 100%);
+}
+.pin[data-live] {
+  height: 240svh;
+}
+.stick {
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+}
+.pin[data-live] .stick {
+  position: sticky;
+  top: 0;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + 18px) var(--pad) clamp(22px, 5svh, 48px);
+}
+.base {
+  background:
+    radial-gradient(80% 50% at 50% 100%, rgb(255 77 106 / 0.1), transparent 70%),
+    var(--color-night-950);
+}
+.pin[data-tone="languages"] .base {
+  background:
+    radial-gradient(70% 60% at 0% 50%, rgb(255 154 60 / 0.1), transparent 70%),
+    var(--color-night-950);
+}
+.base::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+.flood {
+  background: var(--fill);
+  color: var(--fill-ink);
+}
+/* Scanlines on the fill: reads as a lit screen, not a flat block. */
+.flood::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.07) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+.y .flood {
+  clip-path: inset(calc((1 - var(--f) * var(--v)) * 100%) 0 0 0);
+}
+.x .flood {
+  clip-path: inset(0 calc((1 - var(--f) * var(--v)) * 100%) 0 0);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.title {
+  font-family: var(--font-mono);
+  font-size: var(--text-kicker);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-glow-amber-soft);
+}
+.flood .title {
+  color: var(--fill-ink);
+}
+.source {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--color-mist);
+  white-space: nowrap;
+}
+.flood .source {
+  color: var(--fill-ink);
+}
+
+.num {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.065em;
+  margin-left: -0.05em;
+  font-variant-numeric: tabular-nums;
+  font-size: min(calc((100vw - 2 * var(--pad)) * 0.74), 60svh);
+  color: var(--color-moon);
+}
+.x .num {
+  font-size: min(calc((100vw - 2 * var(--pad)) * 0.44), 46svh);
+}
+.base .num {
+  text-shadow: 0 0 60px rgb(255 255 255 / 0.08);
+}
+.flood .num {
+  color: var(--fill-ink);
+}
+.pct {
+  font-size: 0.32em;
+  line-height: 1;
+  margin-top: 0.1em;
+  margin-left: 0.08em;
+  letter-spacing: 0;
+}
+
+.text {
+  margin-top: clamp(14px, 3svh, 28px);
+  max-width: 22ch;
+  font-size: clamp(1.6rem, 6.4vw, 3.4rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.x .text {
+  max-width: 26ch;
+}
+.word {
+  opacity: clamp(0.22, calc((var(--p) - 0.42) * var(--n) * 2.4 - var(--i)), 1);
+}
+
+/* The fill edge: a hot line with a live readout. */
+.edge {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+.y .edge {
+  left: 0;
+  right: 0;
+  top: calc((1 - var(--f) * var(--v)) * 100%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff 20%, #fff 80%, transparent);
+  box-shadow:
+    0 0 18px 2px rgb(255 120 140 / 0.9),
+    0 0 60px 8px rgb(255 77 106 / 0.45);
+}
+.x .edge {
+  top: 0;
+  bottom: 0;
+  left: calc(var(--f) * var(--v) * 100%);
+  width: 2px;
+  background: linear-gradient(180deg, transparent, #fff 20%, #fff 80%, transparent);
+  box-shadow:
+    0 0 18px 2px rgb(255 224 102 / 0.8),
+    0 0 60px 8px rgb(79 220 255 / 0.35);
+}
+.edge > span {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--color-night-950);
+  color: var(--color-moon);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  white-space: nowrap;
+}
+.y .edge > span {
+  right: var(--pad);
+  bottom: 10px;
+}
+.x .edge > span {
+  left: 10px;
+  top: calc(var(--header-h) + 64px);
+}
+.pin:not([data-live]) .edge,
+.pin[data-done] .edge > span {
+  opacity: 0;
+}
+.edge > span {
+  transition: opacity var(--dur-base);
+}
+
+/* The stamp lands as the fill completes. */
+.stamp {
+  --s: clamp(0, calc((var(--f) - 0.9) * 10), 1);
+  position: absolute;
+  z-index: 3;
+  right: var(--pad);
+  top: calc(var(--header-h) + 8svh);
+  padding: 10px 16px 8px;
+  border: 3px solid var(--color-glow-red);
+  border-radius: 12px;
+  color: var(--color-glow-red-soft);
+  background: rgb(5 6 10 / 0.7);
+  font-weight: 900;
+  font-size: clamp(22px, 5vw, 40px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  box-shadow:
+    0 0 40px -4px rgb(255 77 106 / 0.6),
+    inset 0 0 24px -6px rgb(255 77 106 / 0.5);
+  opacity: var(--s);
+  transform: rotate(-9deg) scale(calc(2.2 - 1.2 * var(--s)));
+}
+.pin[data-tone="languages"] .stamp {
+  border-color: var(--color-lang-vi);
+  color: var(--color-lang-vi);
+  box-shadow: 0 0 40px -4px rgb(255 224 102 / 0.45);
+}
+
+@media (min-width: 1024px) {
+  .text {
+    position: absolute;
+    right: var(--pad);
+    bottom: clamp(32px, 8svh, 80px);
+    max-width: 16ch;
+    font-size: clamp(2rem, 3.4vw, 3.4rem);
+    text-align: right;
+  }
+  .x .text {
+    top: calc(var(--header-h) + 14svh);
+    bottom: auto;
+    max-width: 18ch;
+  }
+  .num {
+    font-size: min(calc((100vw - 2 * var(--pad)) * 0.5), 66svh);
+  }
+  .x .num {
+    font-size: min(calc((100vw - 2 * var(--pad)) * 0.42), 46svh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    transform: rotate(-9deg);
+  }
+}

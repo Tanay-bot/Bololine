@@ -1,7 +1,15 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   BoloLine design system
+   Legacy tokens (ink, cream, sand, teal-brand, marigold, clay) keep the
+   current cream pages working until Wave 3 replaces them. Everything new is
+   "night": the dark, after-hours system documented at /styleguide and in
+   docs/DESIGN_SYSTEM.md.
+   ========================================================================== */
+
 @theme {
-  /* Warm, trustworthy palette: deep ink, teal for trust, marigold for warmth. */
+  /* ---------- Legacy (cream pages). Do not use in new work. ---------- */
   --color-ink: #1c2530;
   --color-ink-soft: #4a5563;
   --color-cream: #fffaf2;
@@ -12,8 +20,123 @@
   --color-marigold-soft: #fde8bd;
   --color-clay: #9c3f1a;
 
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Noto Sans", "Noto Sans Devanagari", "Noto Nastaliq Urdu", "Noto Sans SC", sans-serif;
+  /* ---------- Night: surfaces (darkest → lightest) ---------- */
+  --color-night-950: #05060a; /* page */
+  --color-night-900: #0a0c13; /* sunken band */
+  --color-night-800: #11141e; /* card */
+  --color-night-700: #191d2a; /* raised / hover */
+  --color-night-600: #262b3b; /* strong border */
+  --color-night-500: #3a4053; /* decoration only */
+
+  /* ---------- Night: text (all ≥ 4.5:1 on night-950…night-700) ---------- */
+  --color-moon: #f4f1ea; /* primary text      17.9:1 on 950 */
+  --color-mist: #b6bccb; /* secondary text    10.6:1 */
+  --color-haze: #8d95a5; /* tertiary / meta    6.7:1 (5.4:1 on 700) */
+
+  /* ---------- Glow: the call's states ---------- */
+  --color-glow-teal: #5eead4; /* BoloLine, answered, brand */
+  --color-glow-teal-soft: #a7f6e8;
+  --color-glow-amber: #ffb547; /* ringing, warmth, owner */
+  --color-glow-amber-soft: #ffd18a;
+  --color-glow-red: #ff4d6a; /* missed (6.3:1 as text) */
+  --color-glow-red-soft: #ff8fa1;
+  --color-glow-violet: #8b7bff; /* decoration only: horizon haze */
+
+  /* ---------- Language colours (from the night map). Each ≥ 5.7:1 as text
+     on night-950…night-700, so they are safe for text and decoration. ---------- */
+  --color-lang-en: #9fb6ff;
+  --color-lang-hi: #ff9a3c;
+  --color-lang-ur: #3ee6a4;
+  --color-lang-es: #ff5ea8;
+  --color-lang-vi: #ffe066;
+  --color-lang-zh: #4fdcff;
+
+  /* ---------- Fonts (variables come from src/lib/fonts.ts) ---------- */
+  --font-sans:
+    var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Noto Sans Devanagari", "Noto Nastaliq Urdu", "Noto Sans SC", sans-serif;
+  --font-serif: var(--font-instrument-serif), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---------- Type scale (fluid). Use text-display-* for headings. ---------- */
+  --text-poster: clamp(5rem, 34vw, 22rem); /* full-screen stat numbers */
+  --text-poster--line-height: 0.82;
+  --text-poster--letter-spacing: -0.06em;
+  --text-poster--font-weight: 900;
+  --text-display-xl: clamp(2.6rem, 10.6vw, 6rem); /* h1 */
+  --text-display-xl--line-height: 0.96;
+  --text-display-xl--letter-spacing: -0.045em;
+  --text-display-xl--font-weight: 800;
+  --text-display-lg: clamp(2.1rem, 7vw, 4rem); /* h2 */
+  --text-display-lg--line-height: 1;
+  --text-display-lg--letter-spacing: -0.04em;
+  --text-display-lg--font-weight: 800;
+  --text-display-md: clamp(1.5rem, 3.6vw, 2.25rem); /* h3, card titles */
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.025em;
+  --text-display-md--font-weight: 800;
+  --text-display-sm: clamp(1.2rem, 2.2vw, 1.4rem); /* h4 */
+  --text-display-sm--line-height: 1.25;
+  --text-display-sm--letter-spacing: -0.015em;
+  --text-display-sm--font-weight: 750;
+  --text-lede: clamp(1.0625rem, 1.5vw, 1.25rem);
+  --text-lede--line-height: 1.6;
+  --text-kicker: 0.6875rem;
+  --text-kicker--line-height: 1.2;
+  --text-kicker--letter-spacing: 0.14em;
+
+  /* ---------- Space ---------- */
+  --spacing-section: clamp(4.5rem, 11vw, 9rem); /* py-section between sections */
+  --spacing-gutter: clamp(1.125rem, 4vw, 2rem); /* px-gutter page edges */
+  --container-site: 76rem; /* max-w-site */
+  --container-prose: 40rem; /* max-w-prose for long copy */
+
+  /* ---------- Shape ---------- */
+  --radius-chip: 999px;
+  --radius-card: 1.75rem;
+  --radius-panel: 2.25rem;
+
+  /* ---------- Depth and glow ---------- */
+  --shadow-card: 0 40px 90px -30px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-float: 0 24px 60px -10px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.1);
+  --shadow-glow-teal: 0 0 48px -8px rgb(94 234 212 / 0.55);
+  --shadow-glow-amber: 0 0 48px -8px rgb(255 181 71 / 0.5);
+  --shadow-glow-red: 0 0 48px -8px rgb(255 77 106 / 0.55);
+
+  /* ---------- Motion ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.2, 1.25, 0.3, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-blink: blink 2s ease-in-out infinite;
+  --animate-ping-slow: ping-slow 2.4s cubic-bezier(0.1, 0.6, 0.3, 1) infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes ping-slow {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+}
+
+:root {
+  /* Durations (plain vars: Tailwind has no duration namespace). */
+  --dur-instant: 120ms;
+  --dur-fast: 200ms;
+  --dur-base: 420ms;
+  --dur-slow: 800ms;
+  --dur-cinematic: 1400ms;
+  /* Header height, for sticky offsets and scroll-margin. */
+  --header-h: 64px;
 }
 
 html {
@@ -53,5 +176,196 @@ details > summary::-webkit-details-marker {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ============================================================================
+   Night theme. Wrap a page in <NightRoot> (src/components/ui/NightRoot.tsx),
+   which adds .night and the font variables.
+   ========================================================================== */
+
+html:has(.night),
+html:has(.night) body {
+  background: var(--color-night-950);
+  color: var(--color-moon);
+  color-scheme: dark;
+}
+
+.night {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-night-950);
+  color: var(--color-moon);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-sans);
+}
+
+.night ::selection {
+  background: rgb(94 234 212 / 0.35);
+  color: #fff;
+}
+
+.night :focus-visible {
+  outline: 2px solid var(--color-glow-amber);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Any element with data-lang gets --lang, its language colour. Components
+   read var(--lang) for glows, dots, borders and text. */
+[data-lang="en"] {
+  --lang: var(--color-lang-en);
+}
+[data-lang="hi"] {
+  --lang: var(--color-lang-hi);
+}
+[data-lang="ur"] {
+  --lang: var(--color-lang-ur);
+}
+[data-lang="es"] {
+  --lang: var(--color-lang-es);
+}
+[data-lang="vi"] {
+  --lang: var(--color-lang-vi);
+}
+[data-lang="zh"] {
+  --lang: var(--color-lang-zh);
+}
+
+/* Urdu (Nastaliq) needs room on iPhones; keep it out of tight line boxes. */
+.night :lang(ur) {
+  line-height: 1.9;
+}
+
+@layer components {
+  /* Mono kicker above a heading: "● AI RECEPTIONIST · FORT BEND COUNTY". */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    font-family: var(--font-mono);
+    font-size: var(--text-kicker);
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c3c8d2;
+    padding: 0.55em 1.1em;
+    border-radius: var(--radius-chip);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: rgb(255 255 255 / 0.03);
+  }
+  .eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--dot, var(--color-glow-teal));
+    box-shadow: 0 0 10px var(--dot, var(--color-glow-teal));
+    animation: var(--animate-blink);
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: var(--text-kicker);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-haze);
+  }
+
+  /* Serif italic accent inside display headings: <h2>Let BoloLine <em>get it.</em></h2> */
+  .accent,
+  .display em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Teal → amber "voice" gradient text. */
+  .text-voice {
+    background: linear-gradient(92deg, #5eead4 0%, #c9fff3 38%, #ffe1a8 62%, #ffb547 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Frosted glass surface. */
+  .glass {
+    background:
+      radial-gradient(120% 60% at 50% 0%, rgb(255 255 255 / 0.06), transparent 60%),
+      linear-gradient(180deg, rgb(18 22 32 / 0.82) 0%, rgb(10 12 18 / 0.9) 100%);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  }
+
+  /* Underlined text link with an amber rule. */
+  .link-glow {
+    font-weight: 700;
+    color: var(--color-moon);
+    text-decoration: underline;
+    text-decoration-color: rgb(255 181 71 / 0.65);
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+    transition: text-decoration-color var(--dur-fast);
+  }
+  .link-glow:hover {
+    text-decoration-color: var(--color-glow-amber);
+  }
+
+  /* Faint dotted grid, masked to a soft ellipse. Decoration behind sections. */
+  .dot-grid {
+    background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1.3px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 10%, transparent 75%);
+  }
+
+  /* Film grain, one static tile. Put on a fixed, pointer-events-none layer. */
+  .grain {
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* <Reveal>: CSS scroll-driven, zero JS. Browsers without view timelines,
+     and reduced motion, just show the content. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
+      .reveal[data-reveal="left"] {
+        animation-name: reveal-left;
+      }
+      .reveal[data-reveal="scale"] {
+        animation-name: reveal-scale;
+      }
+    }
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(28px + var(--reveal-delay, 0) * 14px));
+    filter: blur(6px);
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+    filter: blur(6px);
+  }
+}
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(8px);
   }
 }
