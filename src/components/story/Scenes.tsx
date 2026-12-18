@@ -235,6 +235,8 @@ export function SceneForward(props: SceneProps) {
 
 /* ---------- 3 · The language switch ---------- */
 
+const VOICE = [30, 55, 80, 45, 95, 60, 35, 70, 50, 85, 40, 25];
+
 export function SceneAnswer(props: SceneProps) {
   return (
     <Scene n={3} {...props}>
@@ -245,6 +247,11 @@ export function SceneAnswer(props: SceneProps) {
           Picked up on ring 2
         </span>
         <span className={s.s3Ai}>Says it’s an AI</span>
+        <span className={s.s3Voice}>
+          {VOICE.map((h, i) => (
+            <i key={i} style={{ "--i": i, height: `${h}%` } as CSSProperties} />
+          ))}
+        </span>
       </div>
       <ul className={s.s3Board}>
         {LANGUAGES.map((l, i) => (

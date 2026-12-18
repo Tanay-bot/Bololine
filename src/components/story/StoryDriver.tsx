@@ -28,7 +28,11 @@ export function StoryDriver({ rootId }: { rootId: string }) {
       if (n === step) return;
       step = n;
       canvas.dataset.step = String(n);
-      scenes.forEach((el, i) => el.toggleAttribute("data-on", i + 1 === n));
+      scenes.forEach((el, i) => {
+        el.toggleAttribute("data-on", i + 1 === n);
+        // scenes already passed leave upward, the ones ahead wait below
+        el.toggleAttribute("data-past", i + 1 < n);
+      });
       arts.forEach((el, i) => el.toggleAttribute("data-active", i + 1 === n));
       links.forEach((a, i) => (i + 1 === n ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current")));
       if (num) num.textContent = String(n).padStart(2, "0");

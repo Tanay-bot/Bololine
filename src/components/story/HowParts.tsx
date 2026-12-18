@@ -28,13 +28,47 @@ export function StepRail() {
           <li key={st.id} data-n={st.n}>
             <a href={`#${st.id}`}>
               <b aria-hidden="true">{String(st.n).padStart(2, "0")}</b>
-              <span className={p.railShort}>{st.short}</span>
+              <span className={p.railShort}>
+                {st.short} <span aria-hidden="true">· {st.clock}</span>
+              </span>
               <span className={p.railTitle}>{st.title}</span>
             </a>
           </li>
         ))}
       </ol>
     </nav>
+  );
+}
+
+/* ---------- Hero call log (desktop): the call the story follows ---------- */
+
+export function CallLog() {
+  return (
+    <aside className={p.log} aria-label="The call this page follows">
+      <p className={p.logHead}>
+        <span className="kicker">One call, start to finish</span>
+        <Badge>Illustration</Badge>
+      </p>
+      <p className={p.logBiz}>
+        {spice.business}
+        <small>{spice.place}</small>
+      </p>
+      <ol>
+        {STEPS.map((st) => (
+          <li key={st.id} data-n={st.n}>
+            <time>{st.clock}</time>
+            <span>{st.log}</span>
+          </li>
+        ))}
+        <li data-n="5">
+          <time>Nov 1</time>
+          <span>Monthly report arrives</span>
+        </li>
+      </ol>
+      <p className={p.logFoot}>
+        Caller spoke <LanguageChip code={spice.lang} english />
+      </p>
+    </aside>
   );
 }
 

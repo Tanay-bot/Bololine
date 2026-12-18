@@ -142,7 +142,18 @@
     height: var(--stage-h);
     margin: 0 calc(-1 * var(--spacing-gutter));
     padding: 0.5rem var(--spacing-gutter) 0.75rem;
-    background: linear-gradient(180deg, var(--color-night-950) 88%, rgb(5 6 10 / 0));
+    background: var(--color-night-950);
+  }
+  .stage::after {
+    /* soft edge where the step text slides under the stage */
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 1.75rem;
+    pointer-events: none;
+    background: linear-gradient(var(--color-night-950), rgb(5 6 10 / 0));
   }
   .stage::before {
     /* hide text scrolling up behind the translucent header */
@@ -162,11 +173,27 @@
     min-height: 58svh;
     padding-top: 1.75rem;
     scroll-margin-top: calc(var(--header-h) + var(--stage-h) - 0.75rem);
-    opacity: 0.38;
-    transition: opacity var(--dur-base) ease;
   }
-  .step[data-active] {
-    opacity: 1;
+  /* The step you're on is bright; the others step back (by colour, not
+     opacity, so every line keeps AA contrast). */
+  .step .stepTitle,
+  .step .stepBody,
+  .step .facts li {
+    transition:
+      color var(--dur-base) ease,
+      border-color var(--dur-base) ease,
+      background-color var(--dur-base) ease;
+  }
+  .step:not([data-active]) .stepTitle {
+    color: var(--color-mist);
+  }
+  .step:not([data-active]) .stepBody {
+    color: var(--color-haze);
+  }
+  .step:not([data-active]) .facts li {
+    color: var(--color-mist);
+    background: transparent;
+    border-color: rgb(255 255 255 / 0.1);
   }
   .stepNum b {
     font-size: 2.25rem;
@@ -189,7 +216,8 @@
     background: none;
     gap: 0.85rem;
   }
-  .stage::before {
+  .stage::before,
+  .stage::after {
     display: none;
   }
   .steps {
@@ -450,13 +478,16 @@
 .live .scene {
   opacity: 0;
   visibility: hidden;
-  transform: translateY(2.5%) scale(0.97);
+  transform: translateY(4%) scale(0.95);
   filter: blur(4px);
   transition:
     opacity 0.45s ease,
     transform 0.7s var(--ease-out-expo),
     filter 0.45s ease,
     visibility 0s linear 0.45s;
+}
+.live .scene[data-past] {
+  transform: translateY(-3%) scale(1.05);
 }
 .live .scene[data-on] {
   opacity: 1;
@@ -889,6 +920,18 @@
   border-color: rgb(255 255 255 / 0.16);
   color: var(--color-moon);
   background: rgb(255 255 255 / 0.04);
+}
+.s3Voice {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  height: 1.9em;
+}
+.s3Voice i {
+  width: 0.22em;
+  border-radius: 1em;
+  background: linear-gradient(var(--color-lang-hi), var(--color-glow-teal));
 }
 .s3Board {
   display: grid;
@@ -1323,6 +1366,9 @@
   .live [data-on] .s3Pick i:nth-of-type(2) {
     animation: ring-dot 0.4s ease-out 0.6s both;
   }
+  .live [data-on] .s3Voice i {
+    animation: voice 0.9s ease-in-out calc(var(--i) * -0.11s) infinite alternate;
+  }
   .live [data-on] .s3Ai {
     animation: pop 0.5s var(--ease-spring) 1s both;
   }
@@ -1566,6 +1612,11 @@
 @keyframes hit-text {
   from {
     color: var(--color-haze);
+  }
+}
+@keyframes voice {
+  from {
+    transform: scaleY(0.3);
   }
 }
 @keyframes bubble {

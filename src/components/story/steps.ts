@@ -16,6 +16,8 @@ export type Step = {
   facts: string[];
   /** The stage's caption clock (illustration). */
   clock: string;
+  /** The hero's call-log line for this step (illustration). */
+  log: string;
 };
 
 export const STEPS: Step[] = [
@@ -28,6 +30,7 @@ export const STEPS: Step[] = [
     body: "Two of us visit your business and sit down with you, in your language. We load your hours, your menu or services, your prices and the questions customers always ask. Your business gets its own local BoloLine number.",
     facts: ["About an hour", "Nothing to install", "Your own local number"],
     clock: "Tue · 2:30 PM",
+    log: "Setup visit at the counter",
   },
   {
     n: 2,
@@ -38,6 +41,7 @@ export const STEPS: Step[] = [
     body: "You keep the number your customers already know. We turn on conditional call forwarding, so calls you don’t answer, or that come in while the line is busy, go to BoloLine. You can also list the BoloLine number as your after-hours line.",
     facts: ["No answer → BoloLine", "Busy → BoloLine", "Optional after-hours line"],
     clock: "Fri · 7:12 PM",
+    log: "Rings out at the counter, forwards",
   },
   {
     n: 3,
@@ -48,6 +52,7 @@ export const STEPS: Step[] = [
     body: `It picks up within two rings and greets the caller with your business name in English, then offers your customers’ main other language. If the caller speaks ${otherList}, it switches. It says early on that it’s an AI assistant, and it answers only from your info.`,
     facts: ["Picks up within two rings", "Says it’s an AI assistant", "Never makes things up"],
     clock: "Fri · 7:12 PM",
+    log: `Answered, switches to ${LANGUAGES.find((l) => l.code === "hi")!.name}`,
   },
   {
     n: 4,
@@ -58,5 +63,6 @@ export const STEPS: Step[] = [
     body: "Every message, booking or order request lands in your dashboard and texts you a one-line English summary. Callers who hang up early get a text back. On the first of each month you get a report of calls answered and customers recovered.",
     facts: ["A text for every request", "Early hang-ups get a text back", "A report on the 1st"],
     clock: "Fri · 7:13 PM",
+    log: "Owner gets the order request",
   },
 ];

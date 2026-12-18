@@ -125,7 +125,7 @@ export function WhyWeBuilt() {
             <li key={c.id} className={a.moment} data-lang={c.lang}>
               <p className={a.momentTop}>
                 <span className={a.clock}>{c.clock}</span>
-                <Badge tone="red">Missed call</Badge>
+                <Badge tone="red">Missed</Badge>
               </p>
               <p className={a.scene}>{c.scene}</p>
               <p className={a.momentFoot}>

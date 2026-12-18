@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CallerHears, StepRail, StoryCta, YouGet } from "@/components/story/HowParts";
+import { CallLog, CallerHears, StepRail, StoryCta, YouGet } from "@/components/story/HowParts";
 import { ScrollStory } from "@/components/story/ScrollStory";
 import { DEMO_CALLS } from "@/components/ui/call-script";
 import p from "@/components/story/parts.module.css";
@@ -16,6 +16,8 @@ export default function HowItWorksPage() {
       <section className={p.hero} aria-labelledby="hiw-title">
         <span className={p.heroGlow} aria-hidden="true" />
         <div className="mx-auto w-full max-w-site px-gutter">
+          <div className={p.heroSplit}>
+          <div>
           <p className="eyebrow">
             <span className="eyebrow-dot [--dot:var(--color-glow-amber)]" aria-hidden="true" />
             How it works · 4 steps
@@ -27,6 +29,9 @@ export default function HowItWorksPage() {
             You don’t install anything or change your number. Scroll to follow one call to {DEMO_CALLS[0].business}, our
             demo restaurant, from the setup visit to the owner’s monthly report.
           </p>
+          </div>
+          <CallLog />
+          </div>
           <StepRail />
           <p className="mt-10 text-sm text-haze md:mt-12">
             In a hurry?{" "}

@@ -98,6 +98,14 @@
 .railLine {
   display: none;
 }
+.railShort span {
+  display: none;
+}
+@media (min-width: 768px) {
+  .railShort span {
+    display: inline;
+  }
+}
 @media (min-width: 768px) {
   .rail ol {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -457,4 +465,120 @@
 .cta {
   position: relative;
   padding: clamp(1rem, 4vw, 2rem) 0;
+}
+
+/* ---------- Hero call log (desktop only) ---------- */
+.heroSplit {
+  display: grid;
+  gap: 2.5rem;
+  align-items: end;
+}
+.log {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .heroSplit {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+  .log {
+    display: block;
+    position: relative;
+    padding: 1.4rem 1.5rem 1.3rem;
+    border-radius: var(--radius-card);
+    background:
+      radial-gradient(90% 60% at 100% 0%, rgb(255 154 60 / 0.12), transparent 70%),
+      rgb(13 15 22 / 0.88);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    box-shadow: var(--shadow-card);
+    transform: rotate(1.2deg);
+  }
+}
+.logHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.logBiz {
+  margin-top: 0.9rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-moon);
+}
+.logBiz small {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-haze);
+}
+.log ol {
+  position: relative;
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.2rem 0 0;
+  padding: 0 0 0 1.25rem;
+  list-style: none;
+}
+.log ol::before {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(var(--color-glow-amber), var(--color-glow-red) 30%, var(--color-lang-hi) 55%, var(--color-glow-teal));
+  border-radius: 2px;
+}
+.log li {
+  --c: var(--color-glow-teal);
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.6rem minmax(0, 1fr);
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--color-moon);
+}
+.log li[data-n="1"] {
+  --c: var(--color-glow-amber);
+}
+.log li[data-n="2"] {
+  --c: var(--color-glow-red);
+}
+.log li[data-n="3"] {
+  --c: var(--color-lang-hi);
+}
+.log li::before {
+  content: "";
+  position: absolute;
+  left: -1.2rem;
+  top: 0.3rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+.log time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-mist);
+  white-space: nowrap;
+}
+.logFoot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgb(255 255 255 / 0.12);
+  font-size: 0.8125rem;
+  color: var(--color-mist);
 }
