@@ -1,19 +1,23 @@
-import Link from "next/link";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import type { Metadata } from "next";
+import { MissedPage } from "@/components/conversion/MissedPage";
+import { NightRoot } from "@/components/ui/NightRoot";
+import { SiteFooter } from "@/components/ui/SiteFooter";
+import { SiteHeader } from "@/components/ui/SiteHeader";
 
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page didn’t pick up, but BoloLine always does.",
+};
+
+// Outside the (marketing) layout, so it brings its own night shell.
 export default function NotFound() {
   return (
-    <>
-      <Header />
-      <main className="flex-1 px-4 py-24 text-center">
-        <h1 className="text-4xl font-extrabold">Page not found</h1>
-        <p className="mt-3 text-lg text-ink-soft">That page doesn’t exist.</p>
-        <Link href="/" className="mt-6 inline-block font-semibold text-teal-deep underline underline-offset-4">
-          Back to home
-        </Link>
+    <NightRoot>
+      <SiteHeader />
+      <main id="main" className="flex-1">
+        <MissedPage />
       </main>
-      <Footer />
-    </>
+      <SiteFooter />
+    </NightRoot>
   );
 }
