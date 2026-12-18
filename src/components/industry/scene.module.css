@@ -1,0 +1,602 @@
+/* The industry illustrations. Everything here animates transform/opacity
+   only (no filters in loops). A scene sits inside .shell, whose data-phase
+   sets the phone's state and whose data-run gates every loop, so nothing
+   moves off screen, in a hidden tab, or with reduced motion. */
+
+.shell {
+  --ph: var(--color-glow-amber);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shell[data-phase="missed"] {
+  --ph: var(--color-glow-red);
+}
+.shell[data-phase="live"] {
+  --ph: var(--color-glow-teal);
+}
+.shell[data-phase="ended"] {
+  --ph: var(--lang, var(--color-glow-teal));
+}
+.shell:not([data-run]) * {
+  animation-play-state: paused !important;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+}
+.svg {
+  display: block;
+  will-change: transform;
+  width: 100%;
+  height: 100%;
+}
+.halo,
+.ripple,
+.device,
+.badge,
+.swing,
+.steam,
+.toss,
+.fly,
+.flicker,
+.flame,
+.print,
+.airLine,
+.snipA,
+.snipB,
+.fall,
+.spark,
+.knee,
+.drip,
+.tick,
+.point,
+.raise {
+  transform-box: fill-box;
+}
+
+.langWash {
+  opacity: 0.8;
+}
+
+/* ---------- the phone ---------- */
+.halo {
+  opacity: 0.5;
+  transform-origin: center;
+  transition: opacity 0.5s;
+  animation: halo 1.44s ease-in-out infinite;
+}
+.ripple {
+  fill: none;
+  stroke: var(--ph);
+  stroke-width: 1.6;
+  opacity: 0;
+  transform-origin: center;
+}
+.device {
+  transform-origin: center;
+}
+.screen {
+  fill: var(--ph);
+  opacity: 0.85;
+  transition: fill 0.5s;
+}
+.uplink {
+  fill: none;
+  stroke: var(--ph);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 1.1s var(--ease-out-expo),
+    opacity 0.4s,
+    stroke 0.5s;
+}
+.badge {
+  opacity: 0;
+  transform: scale(0.3);
+  transform-origin: center;
+  transition:
+    opacity 0.3s,
+    transform 0.6s var(--ease-spring);
+}
+.badge circle {
+  fill: var(--ph);
+}
+.badge path {
+  fill: none;
+  stroke: #05060a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hero: rings in bursts, nobody answers */
+.shell[data-phase="loop"] .ripple {
+  animation: ripple-loop 4.2s cubic-bezier(0.1, 0.6, 0.3, 1) infinite;
+}
+.shell[data-phase="loop"] .device {
+  animation: buzz-loop 4.2s linear infinite;
+}
+.shell[data-phase="loop"] .halo {
+  animation: halo-loop 4.2s ease-in-out infinite;
+}
+/* Following the call */
+.shell[data-phase="ring"] .ripple {
+  animation: ripple 1.44s cubic-bezier(0.1, 0.6, 0.3, 1) infinite;
+}
+.shell[data-phase="ring"] .device {
+  animation: buzz 0.72s linear infinite;
+}
+.shell[data-phase="missed"] .halo {
+  opacity: 1;
+  animation: none;
+}
+.shell[data-phase="live"] .halo,
+.shell[data-phase="ended"] .halo {
+  opacity: 0.85;
+  animation-duration: 2.6s;
+}
+.shell[data-phase="live"] .uplink,
+.shell[data-phase="ended"] .uplink {
+  stroke-dashoffset: 0;
+  opacity: 0.9;
+}
+.shell[data-phase="ended"] .badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- rim light in the page's language colour ---------- */
+.rim {
+  fill: none;
+  stroke: var(--lang, var(--color-glow-teal));
+  stroke-width: 1.6;
+  opacity: 0.55;
+}
+.rimStrong {
+  fill: none;
+  stroke: var(--lang, var(--color-glow-teal));
+  stroke-width: 2;
+  opacity: 0.85;
+}
+
+/* ---------- ambient loops ---------- */
+.swing {
+  animation: swing 3.4s ease-in-out infinite alternate;
+}
+.steam {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-origin: bottom center;
+  animation: steam 3.2s ease-out infinite;
+}
+.toss {
+  transform-origin: 0% 0%;
+  animation: toss 1.6s var(--ease-soft) infinite;
+}
+.fly {
+  animation: fly 1.6s var(--ease-soft) infinite;
+}
+.flicker {
+  transform-origin: center;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+.flame {
+  transform-origin: bottom center;
+  animation: flame 0.5s ease-in-out infinite alternate;
+}
+.lamp {
+  animation: lamp 5s ease-in-out infinite;
+}
+.lampEdge {
+  animation: lamp 5s ease-in-out infinite;
+}
+.print {
+  transform-origin: bottom center;
+  animation: print 4.2s var(--ease-out-expo) infinite;
+}
+.led {
+  fill: var(--color-glow-teal);
+  animation: blink 1.2s steps(2) infinite;
+}
+.airLine {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.35;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  animation: steam 1.6s ease-out infinite;
+}
+.bulb {
+  animation: bulb 3s ease-in-out infinite alternate;
+}
+.snipA {
+  transform-origin: 100% 50%;
+  animation: snipA 0.5s ease-in-out infinite alternate;
+}
+.snipB {
+  transform-origin: 100% 50%;
+  animation: snipB 0.5s ease-in-out infinite alternate;
+}
+.fall {
+  animation: fall 1.5s ease-in infinite;
+}
+.sparkle {
+  animation: blink 1.4s ease-in-out infinite;
+}
+.buzz {
+  animation: tube 6s steps(1) infinite;
+}
+.headlight {
+  opacity: 0.9;
+}
+.spark {
+  stroke: #ffe9a0;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: spark 0.85s ease-out infinite;
+}
+.knee {
+  transform-origin: 100% 100%;
+  animation: knee 2.6s ease-in-out infinite;
+}
+.drip {
+  animation: drip 2.4s ease-in infinite;
+}
+.tick {
+  transform-origin: 50% 84%;
+  animation: tick 60s steps(60) infinite;
+}
+.chalk {
+  opacity: 0.92;
+}
+.draw {
+  stroke-dasharray: 100;
+  animation: draw 5s var(--ease-out-expo) infinite;
+}
+.answer {
+  animation: answer 5s ease-out infinite;
+}
+.point {
+  transform-origin: 100% 100%;
+  animation: point 3s ease-in-out infinite alternate;
+}
+.raise {
+  transform-origin: 0% 100%;
+  animation: raise 4s ease-in-out infinite;
+}
+
+@keyframes halo {
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+@keyframes halo-loop {
+  0%,
+  55%,
+  100% {
+    opacity: 0.4;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+@keyframes ripple {
+  0% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+@keyframes ripple-loop {
+  0% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  30%,
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+@keyframes buzz {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(-9deg) translateX(-0.6px);
+  }
+  20%,
+  40% {
+    transform: rotate(9deg) translateX(0.6px);
+  }
+}
+@keyframes buzz-loop {
+  0%,
+  44%,
+  100% {
+    transform: rotate(0);
+  }
+  4%,
+  12%,
+  20%,
+  28%,
+  36% {
+    transform: rotate(-9deg);
+  }
+  8%,
+  16%,
+  24%,
+  32%,
+  40% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes swing {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scaleY(0.7);
+  }
+  30% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scaleY(1.1);
+  }
+}
+@keyframes toss {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  40% {
+    transform: rotate(-12deg) translateY(-3px);
+  }
+}
+@keyframes fly {
+  0%,
+  20%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate(4px, -26px);
+    opacity: 1;
+  }
+  85% {
+    transform: translate(8px, 0);
+    opacity: 0.6;
+  }
+}
+@keyframes flicker {
+  from {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@keyframes flame {
+  from {
+    transform: scaleY(0.82) scaleX(1.04);
+  }
+  to {
+    transform: scaleY(1.12) scaleX(0.96);
+  }
+}
+@keyframes lamp {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  52% {
+    opacity: 0.95;
+  }
+}
+@keyframes print {
+  0% {
+    transform: scaleY(0.1);
+  }
+  40%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes bulb {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes snipA {
+  from {
+    transform: rotate(10deg);
+  }
+  to {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes snipB {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes fall {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(60px) rotate(40deg);
+    opacity: 0;
+  }
+}
+@keyframes tube {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  71% {
+    opacity: 0.35;
+  }
+  72% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.5;
+  }
+  75% {
+    opacity: 1;
+  }
+}
+@keyframes spark {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scaleX(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(30px) scaleX(1);
+  }
+}
+@keyframes knee {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes drip {
+  0%,
+  60% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(36px);
+    opacity: 0;
+  }
+}
+@keyframes tick {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  40%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes answer {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  45%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes point {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+@keyframes raise {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  20% {
+    transform: rotate(-8deg);
+  }
+  15% {
+    transform: rotate(4deg);
+  }
+}
+
+/* Reduced motion: a finished still. Nothing loops; the hero phone shows one
+   frozen ring, and drawn things are drawn. */
+@media (prefers-reduced-motion: reduce) {
+  .shell * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .shell[data-phase="loop"] .ripple:first-child,
+  .shell[data-phase="ring"] .ripple:first-child {
+    opacity: 0.5;
+    transform: scale(2);
+  }
+  .steam,
+  .airLine {
+    opacity: 0.25;
+  }
+  .draw {
+    stroke-dashoffset: 0;
+  }
+  .fly,
+  .spark,
+  .drip,
+  .fall {
+    opacity: 0;
+  }
+}

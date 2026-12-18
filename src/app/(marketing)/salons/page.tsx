@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import { IndustryPage } from "@/components/IndustryPage";
-import { getIndustry } from "@/lib/industries";
+import { IndustryPage, industryMetadata } from "@/components/industry/IndustryPage";
 
-export const metadata: Metadata = {
-  title: "Salons",
-  description: getIndustry("salons").intro,
-};
+export const metadata = industryMetadata("salons");
 
 export default function Page() {
   return <IndustryPage slug="salons" />;
