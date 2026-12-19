@@ -111,6 +111,9 @@ src/lib/waitlist-*.ts      waitlist validation and the server action
 src/lib/fonts.ts           the site's three web fonts
 src/instrumentation-client.ts  sends page views and demo taps
 supabase/migrations/       database SQL
+docs/HANDOFF.md            START HERE: status + everything left to build (for agents)
+docs/SETUP_SUPABASE_AND_SECRETS.md  very specific Supabase + secrets setup
+docs/DEPLOY.md             deploy guide
 docs/BUILD_PLAN.md         milestones, risks, open decisions
 docs/SWARM_PLAN.md         how the website redesign was built, and the decisions made
 docs/DESIGN_SYSTEM.md      rules for building new pages in the same style
