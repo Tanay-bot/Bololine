@@ -56,6 +56,7 @@ All of them are listed in [`.env.example`](.env.example). Put real values in `.e
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | saving waitlist sign-ups and page counts | The service-role key is secret and server only |
 | `RESEND_API_KEY`, `TEAM_NOTIFY_EMAIL`, `NOTIFY_FROM_EMAIL` | emailing the team on each sign-up | Optional. `TEAM_NOTIFY_EMAIL` can be a comma-separated list. |
 | `IP_HASH_SALT` | waitlist rate limit | Any random string |
+| `CRON_SECRET` | the daily keep-alive job (`vercel.json`) that stops the free Supabase project from pausing | Any long random string |
 
 In production, if Supabase isn't configured, the form refuses sign-ups instead of silently dropping them.
 
@@ -76,6 +77,8 @@ select * from marketing_stats_daily order by day desc;
 Note: free Supabase projects pause after about a week with no activity. Open the dashboard to wake one up.
 
 ## Deploy to Vercel
+
+**Full step-by-step guide, with checks: [`docs/DEPLOY.md`](docs/DEPLOY.md).** The short version:
 
 1. Import the GitHub repo at vercel.com/new. The framework is detected automatically.
 2. Add the environment variables above under **Settings → Environment Variables**.
