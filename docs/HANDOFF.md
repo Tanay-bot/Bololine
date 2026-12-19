@@ -704,3 +704,24 @@ Shared files (`src/lib/site.ts`, `options.ts`, `industries.ts`, `package.json`, 
 | R6 Texting rules (one per call, STOP, no marketing) | Designed into the §7 constraints and M4 | Adult reviews before going live |
 | R7 Call transcripts and AI disclosure | Designed into the prompt | The privacy draft already mentions transcripts |
 | R8 Usage limits during agent swarms | Seen 4× | Small waves, early commits, resume rather than restart |
+
+---
+
+## 12. Keep voice and phone costs near zero
+
+The team has a tiny budget. Use **one** adult-owned ElevenLabs account; don't rotate multiple free accounts (§3). Spend live call minutes only where nothing else can test the behaviour:
+
+- **Build without minutes:** prompt rules (snapshot tests), server tools, webhooks (replay saved sample payloads with valid and invalid HMAC signatures), SMS logic, dashboard and reports. Capture one or two real post-call payloads early, save them **with personal data removed** under `test/fixtures/`, and test against those.
+- **Free tier (15 min):** only the M2.0 language spike, about 2 minutes per language in the browser test widget.
+- **Starter ($6/mo, ask the human first):** only for the weeks of live call testing (around Dec 22 – Jan 10), then again for booth prep. Pausing or cancelling between those is allowed.
+- **February:** budget Creator ($22) for booth month if the minute estimate in M6 needs it (ask first).
+- **Free credits the legitimate way:** suggest the human apply for ElevenLabs' startup or grant programs (if currently offered). Vapi gives a one-time $10 starter credit on a single account if the language spike favours it.
+- **Twilio:** one local number (about $1.15/mo) for the demo in M2. Buy more numbers only when a business signs.
+
+---
+
+## 13. Kickoff message for the next agent
+
+Paste this as the first message to a new Claude Code session (or a swarm orchestrator) on this repo:
+
+> You're taking over BoloLine, a student team's AI phone receptionist. Milestone 1 (the website at https://bololine.vercel.app, with the waitlist saving to Supabase) is done and verified. Read `CLAUDE.md`, then all of `docs/HANDOFF.md`, `AGENTS.md` and `docs/DESIGN_SYSTEM.md` before writing code. Follow the ground rules in HANDOFF §0 exactly. Above all: ask me before anything that costs money or contacts a real person, never commit secrets (the repo is public), and stop at the end of each milestone to show it working. Start with Milestone 2. First tell me which human decisions in HANDOFF §3 you need from me now, then do task M2.0 (the language spike) once I confirm the ElevenLabs account exists, and M2.1–M2.3 (core schema, voice adapter, prompt builder, all testable without any paid account). If you split work across agents, use HANDOFF §10 (waves of 2–3, file ownership, one orchestrator who merges and pushes).
