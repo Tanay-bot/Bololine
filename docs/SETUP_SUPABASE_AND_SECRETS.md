@@ -201,6 +201,7 @@ You need two different long random strings:
 | What you see | Most likely cause | Fix |
 |---|---|---|
 | The form says **"Sign-ups are not open yet"** | Vercel doesn't have `SUPABASE_URL` or `SUPABASE_SERVICE_ROLE_KEY`, or you didn't redeploy | Check the spelling in Vercel → Settings → Environment Variables, then Redeploy (Part 5, step 5) |
+| Vercel **Logs** show `insert failed Invalid path specified in request URL` | `SUPABASE_URL` has extra text after `.supabase.co`, like `/rest/v1/` or `/` | Set it to exactly `https://<ref>.supabase.co`, then Redeploy. (The code now strips the common extras, but keep the value clean.) |
 | The form says **"Something went wrong saving your details"** | The key is wrong (e.g. the publishable/anon key), or the SQL from Part 2 wasn't run in **this** project | Recopy the **secret/service_role** key; confirm the tables exist in Table Editor; try the legacy `service_role` key; Redeploy |
 | **"We already have a few sign-ups from you"** | The spam limit: more than 10 sign-ups from one internet connection in an hour | Wait an hour, or test from mobile data instead of Wi-Fi |
 | **"That was quick!"** | You submitted less than 2.5 seconds after the page loaded | Wait a few seconds and send again |
