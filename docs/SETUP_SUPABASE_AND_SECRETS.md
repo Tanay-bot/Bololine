@@ -140,7 +140,7 @@ You need two different long random strings:
    | `SUPABASE_SERVICE_ROLE_KEY` | Secret or service_role key from Part 3 | 🔒 |
    | `IP_HASH_SALT` | First random string from Part 4 | 🔒 |
    | `CRON_SECRET` | Second random string from Part 4 | 🔒 |
-   | `NEXT_PUBLIC_SITE_URL` | `https://bololine-b4vt.vercel.app` (exactly; no slash at the end) | |
+   | `NEXT_PUBLIC_SITE_URL` | `https://bololine-b4vt.vercel.app` (exactly; no slash at the end). **Leave Sensitive off and keep the `NEXT_PUBLIC_` prefix.** If Vercel suggests removing the prefix "to keep this value private", ignore it: the site's address is public anyway, and the code reads it under exactly this name. | |
    | `TEAM_EMAIL` | The team's **shared** email address (shown in the site footer). **Never** a student's personal email. Skip this row if the team doesn't have one yet. | |
 
    **Don't add `DEMO_PHONE_NUMBER` yet.** It comes in Milestone 2, when the demo line exists. Resend (`RESEND_API_KEY`, `TEAM_NOTIFY_EMAIL`) is optional and can wait; see `docs/DEPLOY.md` Step 2.
