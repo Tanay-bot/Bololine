@@ -6,7 +6,7 @@ Written Dec 17, 2026, from the BoloLine build spec. This covers how we'll build 
 
 | Milestone | Target | Status |
 |---|---|---|
-| 1. Website live | Dec 20 | **Deployed Dec 19** at bololine-b4vt.vercel.app: all pages live, mobile Lighthouse 93–97, accessibility 100. **Still needed:** Supabase plus `SUPABASE_*`, `IP_HASH_SALT`, `CRON_SECRET` and `NEXT_PUBLIC_SITE_URL` in Vercel (`docs/DEPLOY.md`). Until then the live waitlist refuses sign-ups. |
+| 1. Website live | Dec 20 | ✅ **Done Dec 19.** Live at https://bololine.vercel.app with the waitlist saving to Supabase (verified end to end), cookie-free tracking and a daily keep-alive cron. Mobile Lighthouse 93–97, accessibility 100. |
 | 2. Demo agent on a real number | Dec 27 | Not started. Needs a paid Twilio number and an ElevenLabs account, so we ask first. |
 | 3. Multi-tenant + dashboard | Jan 3 | Not started |
 | 4. Caller texts | Jan 17 | Blocked on A2P 10DLC registration, **which has to start this week** (see risk R1) |

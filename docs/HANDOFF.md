@@ -1,7 +1,7 @@
 # BoloLine handoff: where we are and everything left to build
 
 **Written:** Dec 19, 2026. **For:** any AI coding agent, or agent swarm, picking this project up cold.
-**Assumes:** the human has finished [`SETUP_SUPABASE_AND_SECRETS.md`](SETUP_SUPABASE_AND_SECRETS.md), so the live waitlist saves to Supabase.
+**Status:** Milestone 1 is fully done and verified (Dec 19): Supabase, the secrets and the cron are set up, and a live sign-up was saved and checked in the database.
 **Read this whole file before writing code.** Then read the spec summary in §2 and the docs it points to.
 
 ---
@@ -35,12 +35,12 @@ These come from the team's build spec. Breaking one can cost real money, reach r
 
 ## 1. Status snapshot
 
-**Live site:** https://bololine-b4vt.vercel.app (Vercel Hobby). It deploys automatically from the GitHub default branch, `claude/friendly-carson-35fovw`.
+**Live site:** https://bololine.vercel.app (Vercel Hobby). It deploys automatically from the GitHub default branch, `claude/friendly-carson-35fovw`.
 **Repo:** https://github.com/Tanay-bot/Bololine (public).
 
 | Milestone | Target | Status |
 |---|---|---|
-| 1. Website live | Dec 20 | ✅ **Done.** 13 pages; waitlist saves to Supabase (once the setup doc is done); cookie-free tracking; daily keep-alive cron. Mobile Lighthouse 93–97 live, accessibility 100. |
+| 1. Website live | Dec 20 | ✅ **Done and verified Dec 19.** 13 pages; waitlist saves to Supabase (tested live); cookie-free tracking; daily keep-alive cron. Mobile Lighthouse 93–97 live, accessibility 100. |
 | 2. Demo agent on a real number | Dec 27 | ⬜ Not started. Blocked on the human: an adult creates the ElevenLabs account (and later a Twilio account and number). |
 | 3. Multi-tenant + dashboard | Jan 3 | ⬜ Not started |
 | 4. Caller texts | Jan 17 | ⬜ Not started. **Blocked on A2P 10DLC registration, which must start ASAP** (§6). |

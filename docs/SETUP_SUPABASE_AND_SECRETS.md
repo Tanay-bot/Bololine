@@ -3,7 +3,7 @@
 **Goal:** make the waitlist on the live site save sign-ups, and point the sitemap at the real address.
 **Time:** about 25 minutes. **Cost:** $0.
 **Who:** the adult who will own the team's accounts, with a laptop (not a phone).
-**Live site:** https://bololine-b4vt.vercel.app (already deployed on Vercel).
+**Live site:** https://bololine.vercel.app (already deployed on Vercel).
 
 You'll do six parts in order:
 
@@ -125,7 +125,7 @@ You need two different long random strings:
 
 ## Part 5: Add everything to Vercel and redeploy (7 min)
 
-1. Open **https://vercel.com/dashboard** and click the **bololine** project (the one serving `bololine-b4vt.vercel.app`).
+1. Open **https://vercel.com/dashboard** and click the **bololine** project (the one serving `bololine.vercel.app`).
 2. Click the **Settings** tab at the top, then **Environment Variables** in the left menu.
 3. Add each row below, **one at a time**:
    - Type the **Key** exactly as written: capital letters, underscores, no spaces.
@@ -140,7 +140,7 @@ You need two different long random strings:
    | `SUPABASE_SERVICE_ROLE_KEY` | Secret or service_role key from Part 3 | 🔒 |
    | `IP_HASH_SALT` | First random string from Part 4 | 🔒 |
    | `CRON_SECRET` | Second random string from Part 4 | 🔒 |
-   | `NEXT_PUBLIC_SITE_URL` | `https://bololine-b4vt.vercel.app` (exactly; no slash at the end). **Set its type to Config (not Secret), or leave Sensitive off, and keep the `NEXT_PUBLIC_` prefix.** If Vercel suggests removing the prefix "to keep this value private", ignore it: the site's address is public anyway, and the code reads it under exactly this name. | |
+   | `NEXT_PUBLIC_SITE_URL` | `https://bololine.vercel.app` (exactly; no slash at the end). **Set its type to Config (not Secret), or leave Sensitive off, and keep the `NEXT_PUBLIC_` prefix.** If Vercel suggests removing the prefix "to keep this value private", ignore it: the site's address is public anyway, and the code reads it under exactly this name. | |
    | `TEAM_EMAIL` | The team's **shared** email address (shown in the site footer). **Never** a student's personal email. Skip this row if the team doesn't have one yet. | |
 
    **Don't add `DEMO_PHONE_NUMBER` yet.** It comes in Milestone 2, when the demo line exists. Resend (`RESEND_API_KEY`, `TEAM_NOTIFY_EMAIL`) is optional and can wait; see `docs/DEPLOY.md` Step 2.
@@ -152,14 +152,14 @@ You need two different long random strings:
    3. Click **Redeploy**, and in the dialog click **Redeploy** again. Leave other options as they are.
    4. Wait until the status turns **Ready** (green), about 1–2 minutes.
 
-✅ **Check:** open https://bololine-b4vt.vercel.app/sitemap.xml. Every `<loc>` now starts with `https://bololine-b4vt.vercel.app`, not `http://localhost:3000`.
+✅ **Check:** open https://bololine.vercel.app/sitemap.xml. Every `<loc>` now starts with `https://bololine.vercel.app`, not `http://localhost:3000`.
 
 ---
 
 ## Part 6: Test it (5 min)
 
 **A. A sign-up saves**
-1. On your phone, open https://bololine-b4vt.vercel.app/get-started.
+1. On your phone, open https://bololine.vercel.app/get-started.
 2. Fill in the form:
    - Business name: `TEST – delete me`
    - Any business type
