@@ -41,7 +41,7 @@ These come from the team's build spec. Breaking one can cost real money, reach r
 | Milestone | Target | Status |
 |---|---|---|
 | 1. Website live | Dec 20 | ✅ **Done and verified Dec 19.** 13 pages; waitlist saves to Supabase (tested live); cookie-free tracking; daily keep-alive cron. Mobile Lighthouse 93–97 live, accessibility 100. |
-| 2. Demo agent on a real number | Dec 27 | ⬜ Not started. Blocked on the human: an adult creates the ElevenLabs account (and later a Twilio account and number). |
+| 2. Demo agent on a real number | Dec 27 | 🟡 **In progress (Dec 20).** Built and tested: core data model, voice adapter, prompt builder, sync script, Spice Garden seed, post-call webhook and server tools (see `README.md`, `docs/M2_TEST_LOG.md`). Left: the language spike (M2.0, needs a human), syncing the agent to the ElevenLabs account, the Twilio number (M2.8, needs D6), live calls (M2.9) and audio (M2.10). |
 | 3. Multi-tenant + dashboard | Jan 3 | ⬜ Not started |
 | 4. Caller texts | Jan 17 | ⬜ Not started. **Blocked on A2P 10DLC registration, which must start ASAP** (§6). |
 | 5. Reports + pitch numbers | Jan 31 | ⬜ Not started |
@@ -155,8 +155,8 @@ Ask these at the right time; don't guess.
 | # | Decision | Needed by | Notes |
 |---|---|---|---|
 | D1 | **Which adult owns** ElevenLabs, Twilio, texting registration, Supabase and Vercel | Before M2 | Spec open question. One owner for everything is simplest. |
-| D2 | **Texting registration type:** sole proprietor 10DLC (no EIN; 1 number; US mobile verified by code) vs standard brand (needs EIN) vs **toll-free verification** | **Now** | Review can take 1–2+ weeks and rejections restart the clock. M4 depends on it. |
-| D3 | Booth default second language: **Hindi or Spanish** | M2 | Spec open question. |
+| D2 | **Texting registration type:** sole proprietor 10DLC (no EIN; 1 number; US mobile verified by code) vs standard brand (needs EIN) vs **toll-free verification** | **Now** | **Decided Dec 20: sole proprietor 10DLC** (adult registrant, no EIN, one number). Registration itself is still to do. Review can take 1–2+ weeks and rejections restart the clock. M4 depends on it. |
+| D3 | Booth default second language: **Hindi or Spanish** | M2 | **Decided Dec 20: Spanish.** Spice Garden has `primary_language = 'es'` and offers all six; calls always start in English, then offer Spanish. |
 | D4 | Domain name | Any time (costs money) | Spec open question. |
 | D5 | Price after the first five founding businesses | Before signing customer #6 | The site presents $199 + $99/mo as the founding rate. |
 | D6 | Buying the Twilio number (Sugar Land 281/832 or Houston 713/346) | M2 day 2 | Costs about $1.15/month plus usage. Ask first. |
@@ -226,13 +226,15 @@ Each task gives the files to create, the behaviour and the acceptance checks. **
 ### Milestone 2: Demo agent "Spice Garden" on a real number (target Dec 27)
 
 **Human prerequisites:** D1 done; an ElevenLabs account (Free is fine to start); later a Twilio account and an approved number purchase (D6).
-**Secrets** (add to `.env.example` without values; values go in Vercel):
-- `ELEVENLABS_API_KEY`
-- `ELEVENLABS_WEBHOOK_SECRET` (the HMAC secret shown when you create the post-call webhook)
-- `ELEVENLABS_DEMO_AGENT_ID`
+**Secrets** (listed in `.env.example` without values; values go in Vercel and `.env.local`):
+- `ELEVENLABS_API_KEYS` (comma-separated `label:key` list; a single `ELEVENLABS_API_KEY` also works), plus optional `ELEVENLABS_AGENT_KEY` and `ELEVENLABS_VOICE_IDS`
+- `ELEVENLABS_WEBHOOK_SECRET` (the HMAC secret shown when you create the post-call webhook in the agent's account)
 - `TOOL_WEBHOOK_SECRET` (a random string; server tools send it as a header)
+- `TOOL_BASE_URL` (optional; defaults to `https://bololine.vercel.app`)
 - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`
 - `DEMO_PHONE_NUMBER` (E.164, e.g. `+12815550123`)
+
+The agent id is saved on `phone_numbers.voice_agent_id` (with `voice_agent_key_label`) by `npm run sync:agent`; no env var holds it.
 
 **M2.0 Language spike (do first, about half a day, free tier).** The biggest platform risk is **Urdu** (BUILD_PLAN R2).
 - In the ElevenLabs dashboard, create a throwaway agent:
@@ -250,12 +252,13 @@ Each task gives the files to create, the behaviour and the acceptance checks. **
 ```ts
 // src/lib/voice/types.ts
 export interface VoicePlatform {
-  /** Create or update the agent for a business; returns the provider's agent id. */
-  syncAgent(input: AgentConfig): Promise<{ agentId: string }>;
-  /** Verify a webhook request. Returns the parsed body or throws. */
+  /** Create or update the agent; returns its id and the label of the key that owns it. */
+  syncAgent(input: AgentConfig): Promise<{ agentId: string; keyLabel: string }>;
+  /** Verify a webhook request. Returns the parsed body or throws WebhookVerificationError. */
   verifyWebhook(rawBody: string, headers: Headers): Promise<unknown>;
-  /** Normalize a post-call payload into our Call shape. */
-  parsePostCall(body: unknown): NormalizedCall | NormalizedFailure;
+  /** Normalize a post-call payload: a call, a failure, or an ignored event. */
+  parsePostCall(body: unknown): NormalizedPostCall;
+  // NormalizedPostCall = NormalizedCall | NormalizedFailure | { kind: "ignored"; eventType: string }
 }
 export type AgentConfig = {
   businessId: string;
@@ -266,6 +269,7 @@ export type AgentConfig = {
   primaryLanguage: LanguageCode;
   toolBaseUrl: string;       // https://<site>/api/tools
   existingAgentId?: string;
+  existingKeyLabel?: string; // key label that owns the agent (pinned for updates)
 };
 ```
 - `src/lib/voice/elevenlabs.ts` implements it with `fetch` against `https://api.elevenlabs.io` (no SDK needed).
@@ -659,10 +663,11 @@ This is how M1 was tested in a container with no Docker:
 | `IP_HASH_SALT` | 1 | yes | Waitlist rate-limit hashing |
 | `CRON_SECRET` | 1 | yes | Vercel Cron auth |
 | `RESEND_API_KEY`, `TEAM_NOTIFY_EMAIL`, `NOTIFY_FROM_EMAIL` | 1 (optional) | key: yes | Team alert emails |
-| `ELEVENLABS_API_KEY` | 2 | **yes** | Voice platform API |
+| `ELEVENLABS_API_KEYS` (or `ELEVENLABS_API_KEY`), `ELEVENLABS_AGENT_KEY`, `ELEVENLABS_VOICE_IDS` | 2 | keys: **yes** | Voice platform API keys (`label:key` list), the key label that owns the agents, optional per-language voices |
 | `ELEVENLABS_WEBHOOK_SECRET` | 2 | **yes** | Post-call webhook HMAC |
-| `ELEVENLABS_DEMO_AGENT_ID` | 2 | no | Spice Garden agent |
 | `TOOL_WEBHOOK_SECRET` | 2 | **yes** | Server tool auth header |
+| `TOOL_BASE_URL` | 2 | no | Public base URL for the server tools (default `https://bololine.vercel.app`) |
+| Agent id | 2 | no | Saved on `phone_numbers.voice_agent_id` (with `voice_agent_key_label`) by `npm run sync:agent`; no env var needed |
 | `VOICE_PLATFORM` | 2 | no | `elevenlabs` (default) / `retell` / `vapi` |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | 2 | token: **yes** | Numbers, SMS, webhook validation |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | 3 | no (RLS protects) | Browser auth client |

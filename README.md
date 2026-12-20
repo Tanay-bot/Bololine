@@ -57,13 +57,21 @@ All of them are listed in [`.env.example`](.env.example). Put real values in `.e
 | `RESEND_API_KEY`, `TEAM_NOTIFY_EMAIL`, `NOTIFY_FROM_EMAIL` | emailing the team on each sign-up | Optional. `TEAM_NOTIFY_EMAIL` can be a comma-separated list. |
 | `IP_HASH_SALT` | waitlist rate limit | Any random string |
 | `CRON_SECRET` | the daily keep-alive job (`vercel.json`) that stops the free Supabase project from pausing | Any long random string |
+| `ELEVENLABS_API_KEYS` (or `ELEVENLABS_API_KEY`) | the phone agent (Milestone 2) | Comma-separated `label:key` list. A key that fails rests for a minute and the next one takes over. |
+| `ELEVENLABS_AGENT_KEY` | the phone agent | Optional. Label of the key whose account owns the agents (default: the first key). |
+| `ELEVENLABS_VOICE_IDS` | the phone agent | Optional per-language voices, e.g. `en:VOICE_ID,es:VOICE_ID` |
+| `ELEVENLABS_WEBHOOK_SECRET` | the post-call webhook | The signing secret shown when you create the workspace webhook in ElevenLabs |
+| `TOOL_WEBHOOK_SECRET` | the server tools | Any long random string. ElevenLabs sends it in the `x-bololine-tool-secret` header. |
+| `TOOL_BASE_URL` | the server tools | Optional. Where ElevenLabs calls the tools; defaults to `https://bololine.vercel.app` |
+| `VOICE_PLATFORM` | the phone agent | Optional. Default `elevenlabs` |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | importing the phone number (M2.8) and texts (M4) | Not needed until the Twilio number is bought |
 
 In production, if Supabase isn't configured, the form refuses sign-ups instead of silently dropping them.
 
 ## Set up Supabase (free)
 
 1. Create a project at supabase.com. Use the team's shared account, owned by an adult.
-2. In **SQL Editor**, paste and run every file in `supabase/migrations/`, oldest first.
+2. In **SQL Editor**, paste and run every file in `supabase/migrations/`, oldest first. Then paste and run `supabase/seed/spice_garden.sql` to add the Spice Garden demo business, its hours, FAQs and 16 menu items. Both are safe to run again.
 3. Under **Project Settings → API**, copy the Project URL into `SUPABASE_URL` and the `service_role` key into `SUPABASE_SERVICE_ROLE_KEY`.
 4. Restart `npm run dev` and submit the waitlist form. The row appears in **Table Editor → waitlist_leads**.
 
@@ -84,15 +92,27 @@ Note: free Supabase projects pause after about a week with no activity. Open the
 2. Add the environment variables above under **Settings → Environment Variables**.
 3. Deploy. You get a `*.vercel.app` URL. Connecting a custom domain is a separate step; ask the team first.
 
-## Point a phone number at the app (Milestone 2, not built yet)
+## Milestone 2: the phone agent (part built)
 
-The phone side will work like this, and this section will get exact steps when it's built:
+The phone side is in the repo: the core data model, the voice adapter (`src/lib/voice/`), the prompt builder (`src/lib/agent/prompt.ts`), the post-call webhook (`/api/webhooks/elevenlabs`), the three server tools (`/api/tools/take_message`, `request_booking`, `request_order`), the agent sync script and the Spice Garden seed. Nothing is live on a phone number yet.
 
-1. Buy a local Twilio number (Sugar Land 281/832 or Houston 713/346). **This costs money, so ask the team first.**
-2. In ElevenLabs: **Agents → Phone numbers → Import number → From Twilio**, then assign it to the business's agent.
-3. Set the agent's post-call webhook to `https://<your-site>/api/webhooks/elevenlabs`.
-4. Put the number in `DEMO_PHONE_NUMBER` (for the demo agent) and redeploy.
-5. On the owner's phone line, turn on conditional call forwarding (no answer and busy) to the BoloLine number.
+Set up the demo agent (Spice Garden):
+
+1. In Supabase → **SQL Editor**, run `supabase/migrations/20261220000001_core.sql` and then `supabase/seed/spice_garden.sql`.
+2. Put `ELEVENLABS_API_KEYS` (`key1:sk_...`, no angle brackets), `TOOL_WEBHOOK_SECRET` (any long random string), `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel and in `.env.local`. `TOOL_BASE_URL` is optional and defaults to `https://bololine.vercel.app`.
+3. In the ElevenLabs account of the agent key (the first key, unless `ELEVENLABS_AGENT_KEY` is set), open **Settings → Webhooks** and create a webhook to `https://bololine.vercel.app/api/webhooks/elevenlabs` with the **transcript** and **call initiation failure** events. Copy its signing secret into `ELEVENLABS_WEBHOOK_SECRET` in Vercel and `.env.local`, then redeploy.
+4. Run `npm run sync:agent -- --phone +12815550100` (use the real number later; `--phone` only creates the `phone_numbers` row when none exists). It builds the Spice Garden prompt, creates the agent and saves its id. Run it again after editing hours, menu or FAQs: it updates the same agent.
+5. **Phone number (M2.8, needs the team's OK first; about $1.15/month):** buy a local Twilio number (Sugar Land 281/832 or Houston 713/346). In ElevenLabs: **Telephony → Phone numbers → Import number → From Twilio**, then assign it to the Spice Garden agent. In Supabase, open the `phone_numbers` row and set `e164_number` to the real Twilio number (it replaces the temporary number from step 4) and save the Twilio SID in `provider_sid`. Set `DEMO_PHONE_NUMBER` in Vercel and redeploy.
+6. On an owner's line, turn on conditional call forwarding (no answer and busy) to the BoloLine number.
+
+Checks:
+
+```bash
+npm test                     # Vitest: voice adapter, prompt, webhook, server tools
+bash scripts/db/local-test.sh   # Local PostgreSQL: migrations, RLS, constraints, seed
+```
+
+See [`docs/M2_TEST_LOG.md`](docs/M2_TEST_LOG.md) for the test plan and the live-call checklist, and [`docs/M2_LANGUAGE_SPIKE.md`](docs/M2_LANGUAGE_SPIKE.md) for the six-language browser check (not run yet).
 
 ## Project layout
 
@@ -100,6 +120,13 @@ The phone side will work like this, and this section will get exact steps when i
 src/app/(marketing)/       public website pages (layout adds the night-theme header and footer)
 src/app/styleguide/        internal design manual (noindex): every component and effect
 src/app/api/track/         page-view and demo-tap counter (cookie-free)
+src/app/api/webhooks/elevenlabs/  post-call webhook (signature check, idempotent save)
+src/app/api/tools/[tool]/   server tools: take_message, request_booking, request_order
+src/lib/voice/             voice adapter (ElevenLabs): agents, keys, webhook check, parser
+src/lib/agent/prompt.ts    builds the agent prompt and first message from the business facts
+src/lib/webhooks/          post-call webhook logic (testable, no server-only import)
+src/lib/tools/             server tool auth, validation and request rows
+scripts/sync-agent.ts      creates or updates a business's agent (npm run sync:agent)
 src/components/ui/         design system: buttons, call card, live hero, header, footer…
 src/components/motion/     animation pieces: script morph, waveform, night map, stat fills…
 src/components/home|industry|story|conversion/   page-specific sections
@@ -111,7 +138,9 @@ src/lib/waitlist-*.ts      waitlist validation and the server action
 src/lib/fonts.ts           the site's three web fonts
 src/instrumentation-client.ts  sends page views and demo taps
 supabase/migrations/       database SQL
+supabase/seed/             Spice Garden demo seed (spice_garden.sql)
 docs/HANDOFF.md            START HERE: status + everything left to build (for agents)
+docs/M2_TEST_LOG.md        M2 test plan and results; docs/M2_LANGUAGE_SPIKE.md: six-language check
 docs/SETUP_SUPABASE_AND_SECRETS.md  very specific Supabase + secrets setup
 docs/DEPLOY.md             deploy guide
 docs/BUILD_PLAN.md         milestones, risks, open decisions
