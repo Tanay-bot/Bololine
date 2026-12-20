@@ -53,7 +53,7 @@ All of them are listed in [`.env.example`](.env.example). Put real values in `.e
 | `NEXT_PUBLIC_SITE_URL` | sitemap, links | e.g. `https://bololine.vercel.app` |
 | `DEMO_PHONE_NUMBER` | the big call button | Empty shows "Demo line opening soon". Change it in Vercel and redeploy; no code edit. |
 | `TEAM_EMAIL` | footer, login and privacy pages | One shared team inbox, never a personal one |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | saving waitlist sign-ups and page counts | The service-role key is secret and server only |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | saving waitlist sign-ups and page counts | The key is a secret key (`sb_secret_…`) or the legacy `service_role` key. Secret and server only. |
 | `RESEND_API_KEY`, `TEAM_NOTIFY_EMAIL`, `NOTIFY_FROM_EMAIL` | emailing the team on each sign-up | Optional. `TEAM_NOTIFY_EMAIL` can be a comma-separated list. |
 | `IP_HASH_SALT` | waitlist rate limit | Any random string |
 | `CRON_SECRET` | the daily keep-alive job (`vercel.json`) that stops the free Supabase project from pausing | Any long random string |
@@ -72,7 +72,7 @@ In production, if Supabase isn't configured, the form refuses sign-ups instead o
 
 1. Create a project at supabase.com. Use the team's shared account, owned by an adult.
 2. In **SQL Editor**, paste and run every file in `supabase/migrations/`, oldest first. Then paste and run `supabase/seed/spice_garden.sql` to add the Spice Garden demo business, its hours, FAQs and 16 menu items. Both are safe to run again.
-3. Under **Project Settings → API**, copy the Project URL into `SUPABASE_URL` and the `service_role` key into `SUPABASE_SERVICE_ROLE_KEY`.
+3. Copy the **Project URL** and a **secret key** (`sb_secret_…`) into `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: click **Connect** at the top of the project for the URL, then **Settings → API Keys** → **Publishable and secret API keys** for the key. The legacy `service_role` key also works. Step-by-step with checks: [`docs/SETUP_SUPABASE_AND_SECRETS.md`](docs/SETUP_SUPABASE_AND_SECRETS.md) Part 3.
 4. Restart `npm run dev` and submit the waitlist form. The row appears in **Table Editor → waitlist_leads**.
 
 Pitch numbers (page views, demo taps, sign-ups), in the SQL Editor:
@@ -100,7 +100,7 @@ Set up the demo agent (Spice Garden):
 
 1. In Supabase → **SQL Editor**, run `supabase/migrations/20261220000001_core.sql` and then `supabase/seed/spice_garden.sql`.
 2. Put `ELEVENLABS_API_KEYS` (`key1:sk_...`, no angle brackets), `TOOL_WEBHOOK_SECRET` (any long random string), `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel and in `.env.local`. `TOOL_BASE_URL` is optional and defaults to `https://bololine.vercel.app`.
-3. In the ElevenLabs account of the agent key (the first key, unless `ELEVENLABS_AGENT_KEY` is set), open **Settings → Webhooks** and create a webhook to `https://bololine.vercel.app/api/webhooks/elevenlabs` with the **transcript** and **call initiation failure** events. Copy its signing secret into `ELEVENLABS_WEBHOOK_SECRET` in Vercel and `.env.local`, then redeploy.
+3. In the ElevenLabs account of the agent key (the first key, unless `ELEVENLABS_AGENT_KEY` is set), open **Settings → Webhooks** and create a webhook to `https://bololine.vercel.app/api/webhooks/elevenlabs` (HMAC auth). The event boxes there are workspace events (transcriptions, voice removal and so on), not agent call events. Leave them empty; if the screen will not save, tick any one of them (the route ignores event types it does not use). Copy the signing secret into `ELEVENLABS_WEBHOOK_SECRET` in Vercel and `.env.local`, then redeploy. Step 4 finds this webhook by URL and sets it on the Spice Garden agent with the **transcript** and **call initiation failure** events. After step 4, the agent's **Settings → Post-call webhooks** section shows the webhook with both events on.
 4. Run `npm run sync:agent -- --phone +12815550100` (use the real number later; `--phone` only creates the `phone_numbers` row when none exists). It builds the Spice Garden prompt, creates the agent and saves its id. Run it again after editing hours, menu or FAQs: it updates the same agent.
 5. **Phone number (M2.8, needs the team's OK first; about $1.15/month):** buy a local Twilio number (Sugar Land 281/832 or Houston 713/346). In ElevenLabs: **Telephony → Phone numbers → Import number → From Twilio**, then assign it to the Spice Garden agent. In Supabase, open the `phone_numbers` row and set `e164_number` to the real Twilio number (it replaces the temporary number from step 4) and save the Twilio SID in `provider_sid`. Set `DEMO_PHONE_NUMBER` in Vercel and redeploy.
 6. On an owner's line, turn on conditional call forwarding (no answer and busy) to the BoloLine number.

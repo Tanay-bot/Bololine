@@ -79,8 +79,9 @@ You need the **Project URL** and the **secret (server) key**.
 
 1. Click the **gear icon ⚙️ Project Settings** at the bottom of the left sidebar.
 2. **Project URL:**
-   - Click **Data API** (in older dashboards: **API**).
-   - Find **Project URL**. It looks like `https://abcdefghijklmnop.supabase.co`.
+   - Quick way: click **Connect** at the top of the project. The dialog shows the **Project URL**.
+   - Or click **Data API** in the settings menu (in older dashboards: **API**).
+   - It looks like `https://abcdefghijklmnop.supabase.co`.
    - Click **Copy** and paste it into your scratch pad as `SUPABASE_URL = https://….supabase.co`. No slash at the end.
 3. **Secret key:**
    - Click **API Keys** in the settings menu. If the keys are on the same *API* page, stay there.
@@ -88,14 +89,14 @@ You need the **Project URL** and the **secret (server) key**.
 
    | Layout | Copy this one | Don't copy these |
    |---|---|---|
-   | **New:** "Publishable key" and "Secret keys" | Under **Secret keys**, the key starting **`sb_secret_`**. Click the eye or **Reveal**, then **Copy**. If no secret key exists yet, click **+ New secret key**, name it `vercel`, then copy it. | `sb_publishable_…` |
+   | **New:** "Publishable key" and "Secret keys" | Under **Secret keys**, the key starting **`sb_secret_`**. Click the eye or **Reveal**, then **Copy**. If no secret key exists yet (you see **Create new API keys** or **+ New secret key**), create one named `vercel`, then copy it. | `sb_publishable_…` |
    | **Legacy:** "anon public" and "service_role secret" (sometimes under a **Legacy API Keys** tab) | **`service_role`** (it says *secret*). Click **Reveal**, then **Copy**. It's a long string starting `eyJ…`. | `anon` / `public` |
 
    Paste it into the scratch pad as `SUPABASE_SERVICE_ROLE_KEY = …`.
 
 > 🔒 This key can read and change everything in the database. It only ever goes into Vercel. **Never** put it in a variable whose name starts with `NEXT_PUBLIC_`, because those are shown to every visitor's browser.
 
-> If the website later shows "Something went wrong saving your details" and the `sb_secret_` key is in use, try the **legacy `service_role`** key instead. Both are supported, but the legacy key is what the code was tested with.
+> If the website ever shows "Something went wrong saving your details" while a `sb_secret_` key is in use, try the **legacy `service_role`** key instead (same Settings → API Keys page). Both work with the code.
 
 ---
 

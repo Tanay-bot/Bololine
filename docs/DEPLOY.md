@@ -28,10 +28,9 @@ You'll create up to three accounts. **An adult on the team should own them**, be
    - You should see *"Success. No rows returned."*
 4. Check it worked: open **Table Editor**. You should see `waitlist_leads` and `analytics_events`, each marked **RLS enabled**.
 5. Copy two values to paste into Vercel later (keep the tab open):
-   - Open **Project Settings**, then the API section (called *Data API* or *API Keys* depending on the dashboard version).
-   - **Project URL**: looks like `https://abcd1234.supabase.co`. This becomes `SUPABASE_URL`.
-   - **Secret key**: the server-only key, called *secret* (`sb_secret_…`) or the legacy *service_role* key. This becomes `SUPABASE_SERVICE_ROLE_KEY`.
-   - **Not** the *publishable* or *anon* key.
+   - Click **Connect** at the top of the project (or open **Settings → Data API**) and copy the **Project URL**: looks like `https://abcd1234.supabase.co`. This becomes `SUPABASE_URL`.
+   - Open **Settings → API Keys** → **Publishable and secret API keys** and copy a **secret key** (`sb_secret_…`): the server-only key. On older projects, the legacy `service_role` key under **Legacy API keys** also works. This becomes `SUPABASE_SERVICE_ROLE_KEY`.
+   - **Not** the *publishable* (`sb_publishable_…`) or *anon* key.
 
 ## Step 2: Resend, sign-up alert emails (optional, about 5 minutes)
 

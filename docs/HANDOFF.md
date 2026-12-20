@@ -228,7 +228,7 @@ Each task gives the files to create, the behaviour and the acceptance checks. **
 **Human prerequisites:** D1 done; an ElevenLabs account (Free is fine to start); later a Twilio account and an approved number purchase (D6).
 **Secrets** (listed in `.env.example` without values; values go in Vercel and `.env.local`):
 - `ELEVENLABS_API_KEYS` (comma-separated `label:key` list; a single `ELEVENLABS_API_KEY` also works), plus optional `ELEVENLABS_AGENT_KEY` and `ELEVENLABS_VOICE_IDS`
-- `ELEVENLABS_WEBHOOK_SECRET` (the HMAC secret shown when you create the post-call webhook in the agent's account)
+- `ELEVENLABS_WEBHOOK_SECRET` (the HMAC secret shown when you create the workspace webhook in the agent's account under Settings → Webhooks; the sync script attaches it to the agent)
 - `TOOL_WEBHOOK_SECRET` (a random string; server tools send it as a header)
 - `TOOL_BASE_URL` (optional; defaults to `https://bololine.vercel.app`)
 - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`
