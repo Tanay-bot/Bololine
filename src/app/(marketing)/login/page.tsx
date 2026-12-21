@@ -16,7 +16,7 @@ const NOTICES: Record<string, string> = {
   not_invited:
     "That email is not on the BoloLine list yet. Ask the BoloLine team to add you, then try again. (If you were just invited, open the invite link from your email.)",
   link: "That sign-in link is expired or was already used. Enter your email and we will send a new one.",
-  config: "Sign-in is not set up yet. Please try again soon.",
+  config: "Sign-in is not set up yet. Please try again soon. If it still fails, ask the BoloLine team to check the sign-in settings.",
 };
 
 type Search = Promise<{ error?: string | string[]; next?: string | string[] }>;

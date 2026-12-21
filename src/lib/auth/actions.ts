@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "../supabase/server";
+import { loginErrorResult } from "./login-errors";
 import { requestOrigin } from "./origin";
 import { safeNextPath } from "./redirect";
 import { normalizeEmail } from "./validation";
@@ -36,15 +37,9 @@ export async function sendLoginLink(_prev: LoginState, formData: FormData): Prom
     options: { shouldCreateUser: false, emailRedirectTo: callback.toString() },
   });
   if (error) {
-    console.error("[auth] sign-in link failed:", error.message);
-    if (error.status === 429) {
-      return { status: "error", message: "Too many attempts. Wait a minute and try again.", email };
-    }
-    return {
-      status: "error",
-      message: "We could not send a link to that email. Check the address, or ask the BoloLine team to add you.",
-      email,
-    };
+    const mapped = loginErrorResult(error);
+    console.error("[auth] sign-in link failed:", mapped.reason, error.message);
+    return { status: "error", message: mapped.message, email };
   }
   return { status: "sent", email };
 }

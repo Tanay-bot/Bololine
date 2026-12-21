@@ -35,7 +35,17 @@ export async function GET(request: NextRequest) {
   }
 
   if (authError) {
-    console.warn("[auth] callback could not verify the link:", authError.message);
+    const info = authError as { code?: string; status?: number; message?: string };
+    console.warn(
+      "[auth] callback could not verify the link:",
+      `code=${info.code ?? "none"} status=${info.status ?? "none"}`,
+      info.message ?? "",
+    );
+    // A wrong or rotated Supabase URL / key shows up as 401/403; an expired or
+    // reused link is reported as "link" so the page asks for a new one.
+    if (info.status === 401 || info.code === "no_authorization" || info.code === "bad_jwt") {
+      return fail("config");
+    }
     return fail("link");
   }
 

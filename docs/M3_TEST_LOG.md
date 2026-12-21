@@ -47,16 +47,28 @@
      - `http://localhost:3000/**`
    - Save.
 2. **Vercel → Settings → Environment Variables** (Production, Preview, Development), then **Redeploy**:
-   - `NEXT_PUBLIC_SUPABASE_URL` = the Supabase Project URL (same as `SUPABASE_URL`).
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = the **publishable** key (`sb_publishable_…` from Settings → API Keys, or the legacy anon key). Safe in the browser; never use the secret key here.
+   - `NEXT_PUBLIC_SUPABASE_URL` = the Supabase Project URL (same as `SUPABASE_URL`, e.g. `https://eehxtuficohgbreisban.supabase.co`).
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = the **publishable** key (`sb_publishable_…` from Settings → API Keys, or the legacy anon key). Safe in the browser; never use the secret key here. Both values must come from the **same** project. Delete any old `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` entry so only this pair is used.
    - `SMS_TEST_ALLOWLIST` = the team phone numbers, comma-separated, in `+1XXXXXXXXXX` form (for example `+12815550100` or the owner's phone). Leave `SMS_LIVE` unset.
    - Twilio (later tonight): `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`.
 3. **Sign in** at https://bololine.vercel.app/login with `tanaychatwani@gmail.com` (team admin → `/admin`) and with `motivationaldailybest@gmail.com` (owner → `/dashboard`). Enter the email, open the link in the same browser. To give an owner an alert-text phone now, run `npm run bootstrap:user -- --email <owner email> --role owner --business "Spice Garden" --phone +1XXXXXXXXXX`, or set it later in **Admin → business → Owners → Alert phone**.
 4. **Twilio test (after the number is set up):** put the owner's phone in `SMS_TEST_ALLOWLIST`, redeploy, sign in as the owner, open **Setup**, save the business number, and press **Test forwarding**. Let the call ring; when forwarding works, the assistant answers and the page marks the test done.
 
+## If sign-in fails (what each message means)
+
+| Message on the login page | Cause | Fix |
+|---|---|---|
+| "Sign-in is not set up yet. Please try again soon." | `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are missing, or do not match the Supabase project (wrong project, old or rotated key, typo). **Opening a link also lands here when the key is wrong.** | In Vercel → Settings → Environment Variables, replace both values with the ones from this project: Project URL (same as `SUPABASE_URL`) and the **publishable** key (`sb_publishable_…`) from Settings → API Keys. Remove any `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` duplicate. Set them for Production (and Preview/Development), then **Redeploy**. |
+| "That email is not on the BoloLine list yet." | The email has no `public.users` row (or no Auth account in this project). | Run `npm run bootstrap:user` for that email, or invite the owner from the admin business page. |
+| "This email cannot get a sign-in link yet." | Supabase's built-in email service only sends to addresses that are members of the Supabase organization team. | Add the address in Supabase → Organization → Team, or set up custom SMTP (Authentication → SMTP Settings), or send a link from **Admin → business → Owners** (that uses our own generated link, not Supabase email). |
+| "Too many attempts right now. Wait a minute and try again. If it still fails, wait an hour." | Supabase limits each address to one email per 60 seconds, and the built-in mailer to 2 emails per hour for the whole project. | Wait. With custom SMTP this limit can be raised in Authentication → Rate Limits. |
+| "We could not send a link to that email. Try again in a minute…" | Any other Supabase error (network, server). | Check Vercel → Logs for the line `[auth] sign-in link failed: code=… status=…`. |
+
+If the email link opens `/login?error=link`, the link expired, was already used, or was opened in a different browser than the one that asked for it. Request a new link in the same browser. `/login?error=config` means the link was good but the server's Supabase key is wrong (see the first row above).
+
 ## Notes for the team
 
-- Supabase built-in email is rate-limited (a few emails per hour). For a handful of owners it is fine. If email does not arrive, wait a minute and try again, or check Supabase → Authentication → Logs.
+- **Supabase built-in email has two limits:** it sends only to addresses on the Supabase organization team, and only 2 emails per hour across the project. That is fine for testing with the two team addresses. Before real owners sign in, either set up custom SMTP (Supabase → Authentication → SMTP Settings) or send each owner an invite link from **Admin → business → Owners** (that link is generated with the service key and works without Supabase email; Resend sends it if configured, otherwise the admin copies it). Raising the email rate limit needs custom SMTP (Authentication → Rate Limits).
 - Owners cannot self-register. An email without a `public.users` row gets a friendly "not on the list" message after opening a link.
 - Confirming or declining a request only changes its status in M3. The caller text is queued in Milestone 4.
 - The SMS templates for caller texts (M4.2) still need native-speaker review; the owner alert template is English only.
