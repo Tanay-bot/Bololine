@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { InviteOwnerForm } from "@/components/admin/InviteOwnerForm";
 import { OwnerPhoneForm } from "@/components/admin/OwnerPhoneForm";
+import { OwnerSignInLinkForm } from "@/components/admin/OwnerSignInLinkForm";
 import { SyncAgentButton } from "@/components/admin/SyncAgentButton";
 import { BusinessEditor } from "@/components/dashboard/BusinessEditor";
 import { EmptyState, Notice, PageSkeleton, PageTitle, btnSecondary } from "@/components/dashboard/ui";
@@ -189,6 +190,13 @@ async function AdminBusinessView({ params }: { params: Promise<{ id: string }> }
                         ownerLabel={owner.email ?? "owner"}
                         phone={owner.phone}
                       />
+                      {owner.email && (
+                        <OwnerSignInLinkForm
+                          businessId={business.id}
+                          email={owner.email}
+                          ownerLabel={owner.email}
+                        />
+                      )}
                     </div>
                   )}
                 </li>

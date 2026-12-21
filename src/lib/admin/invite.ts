@@ -92,7 +92,7 @@ export async function inviteOwnerForBusiness(input: {
       "Hi,",
       "",
       `You are invited to the BoloLine dashboard for ${input.businessName}.`,
-      "Open this link to sign in. It works once, and only in this browser tab:",
+      "Open this link to sign in. It works once in any browser, and it expires in one hour:",
       inviteUrl,
       "",
       "After that, sign in at any time from the Owner sign-in page.",
@@ -101,4 +101,48 @@ export async function inviteOwnerForBusiness(input: {
     ].join("\n"),
   );
   return { ok: true, emailed, inviteUrl };
+}
+
+export type SignInLinkOutcome = { ok: true; emailed: boolean; url: string } | { ok: false; message: string };
+
+/**
+ * Create a fresh one-time sign-in link for a person who is already on the
+ * team (public.users row). Unlike the /login email, this uses the admin API
+ * (generateLink), so it works even when Supabase's built-in email service is
+ * limited or not set up. The link goes to /auth/callback?token_hash=... and
+ * works once, in any browser, for one hour.
+ */
+export async function createSignInLink(input: { email: string; origin: string }): Promise<SignInLinkOutcome> {
+  const email = normalizeEmail(input.email);
+  if (!email) return { ok: false, message: "Enter a valid email address." };
+
+  const db = supabaseAdmin();
+  if (!db) return { ok: false, message: "The database is not connected." };
+
+  const existing = await db.from("users").select("id, role").eq("email", email).maybeSingle();
+  if (existing.error) return { ok: false, message: "Could not check that email. Try again." };
+  const profile = existing.data as { id?: string; role?: string } | null;
+  if (!profile?.id) return { ok: false, message: "That email is not on the BoloLine team yet. Invite them first." };
+
+  const link = await generateLink(db, "magiclink", email, input.origin);
+  if (!link.ok) return { ok: false, message: `Could not create the sign-in link: ${link.message}` };
+
+  const url = `${input.origin}/auth/callback?token_hash=${encodeURIComponent(link.hashedToken)}&type=magiclink`;
+  const isAdmin = profile.role === "team_admin";
+  const emailed = await sendEmail(
+    [email],
+    "Your BoloLine sign-in link",
+    [
+      "Hi,",
+      "",
+      isAdmin ? "Open this link to sign in to the BoloLine admin:" : "Open this link to sign in to your BoloLine dashboard:",
+      "It works once in any browser, and it expires in one hour:",
+      url,
+      "",
+      "If you did not ask for this link, you can ignore this email.",
+      "",
+      "BoloLine",
+    ].join("\n"),
+  );
+  return { ok: true, emailed, url };
 }

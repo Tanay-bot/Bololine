@@ -60,3 +60,8 @@ export type OwnerPhoneState =
   | { status: "idle" }
   | { status: "saved"; message: string }
   | { status: "error"; message: string };
+
+export type SignInLinkState =
+  | { status: "idle" }
+  | { status: "link"; message: string; emailed: boolean; url: string }
+  | { status: "error"; message: string };

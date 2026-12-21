@@ -213,7 +213,7 @@ The owner dashboard and admin area use Supabase Auth email links. Do these once:
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = the publishable key from the **same** project
    If these two already exist from an earlier project, **replace** both values. Delete any `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` entry. Then **Redeploy** Production. If they do not match, the login page says "Sign-in is not set up yet." and email links land on an error.
 
-   Note on email: Supabase's built-in email service only sends to addresses on your Supabase organization team (Organization → Team) and only 2 emails per hour. That is enough to test with your own addresses. For real owners, set up custom SMTP (Authentication → SMTP Settings) or invite owners from the admin business page, which creates a sign-in link the team can copy and send.
+   Note on email: Supabase's built-in email service only sends to addresses on your Supabase organization team (Organization → Team) and only 2 emails per hour. That is enough to test with your own addresses. For real owners, set up custom SMTP (Authentication → SMTP Settings) or use the links on the admin business page (**Owners → Invite owner** for a new owner, **Owners → New sign-in link** for an owner who already has an account). Those links are made with the admin API and work without Supabase email; the team copies and sends them.
 4. Add people from the project folder (`npm run bootstrap:user -- --email <email> --role team_admin`, or `--role owner --business "Spice Garden"`).
 5. Open `https://bololine.vercel.app/login` and sign in with the email.
 
@@ -231,11 +231,10 @@ The owner dashboard and admin area use Supabase Auth email links. Do these once:
 | The sitemap still shows `localhost` | `NEXT_PUBLIC_SITE_URL` was added without a redeploy, or has a typo | Fix it, then Redeploy |
 | The cron job returns **401** | `CRON_SECRET` is missing or wasn't redeployed | Add it, then Redeploy |
 | The Supabase project shows **"Paused"** | No activity for about a week, before the cron job was set up | Click **Restore project** in Supabase; the daily cron job prevents it from happening again |
-| Sign-in email does not arrive | Supabase's built-in email is rate-limited | Wait a minute and try again; check Supabase → Authentication → Logs |
-| Login page says "Sign-in is not set up yet" | `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY` is missing in Vercel, or you did not redeploy | Add both and Redeploy |
+| Sign-in email does not arrive | Built-in email only sends to Supabase organization team members, and only 2 per hour | Add the address in Organization → Team, wait for the hour limit, set up custom SMTP, or use **Owners → New sign-in link** on the admin business page |
+| Login page says "Sign-in is not set up yet" (or a sign-in link lands on `/login?error=config`) | `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY` is missing, or from a different/old project | Put in both values from this project (Project URL + publishable key), remove duplicates, then Redeploy Production |
 | Opening the sign-in link shows "not on the BoloLine list yet" | That email has no `public.users` row | Run `npm run bootstrap:user` for that email, or invite the owner from the admin business page |
-| Login page says "Sign-in is not set up yet" | `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY` is missing or from a different/old project | Replace both with the values from this project (URL + publishable key), remove duplicates, Redeploy |
-| Login page says "This email cannot get a sign-in link yet" | Supabase's built-in mailer only sends to Supabase organization team members | Add the address in Organization → Team, set up custom SMTP, or send an invite link from the admin business page |
+| Login page says "This email cannot get a sign-in link yet" | Supabase's built-in mailer only sends to Supabase organization team members | Use **Owners → New sign-in link** on the admin business page, add the address in Organization → Team, or set up custom SMTP |
 | Login page says "Too many attempts right now" | Built-in mailer allows 2 emails per hour per project (and 1 per minute per address) | Wait, or set up custom SMTP |
 
 If you're stuck, send the developer (or an AI helper) the **error text and a screenshot with the keys blurred**, never the keys themselves.

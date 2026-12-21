@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isSetupAuthError } from "@/lib/auth/login-errors";
 import { destinationForRole, type Role } from "@/lib/auth/redirect";
 
 // Sign-in callback for both kinds of email link:
@@ -35,18 +36,16 @@ export async function GET(request: NextRequest) {
   }
 
   if (authError) {
-    const info = authError as { code?: string; status?: number; message?: string };
+    const info = authError as { name?: string; code?: string; status?: number; message?: string };
     console.warn(
       "[auth] callback could not verify the link:",
-      `code=${info.code ?? "none"} status=${info.status ?? "none"}`,
+      `name=${info.name ?? "none"} code=${info.code ?? "none"} status=${info.status ?? "none"}`,
       info.message ?? "",
     );
-    // A wrong or rotated Supabase URL / key shows up as 401/403; an expired or
-    // reused link is reported as "link" so the page asks for a new one.
-    if (info.status === 401 || info.code === "no_authorization" || info.code === "bad_jwt") {
-      return fail("config");
-    }
-    return fail("link");
+    // Same classifier as the login form: a wrong, rotated or unreachable
+    // Supabase URL/key is a setup problem (error=config); an expired or reused
+    // link is reported as "link" so the page asks for a new one.
+    return fail(isSetupAuthError(info) ? "config" : "link");
   }
 
   // Only emails an admin added to public.users may sign in.

@@ -133,7 +133,7 @@ Set up sign-in on the live site:
    Add `--print-link` to also print a one-time sign-in link. For an owner, add `--phone +1XXXXXXXXXX` to set the phone that gets owner alert texts (the team admin can change it later on the business page).
 4. Sign in at `/login` with the email; open the link in the same browser. Team admins land on `/admin`, owners on `/dashboard`. Only emails on the `users` table can sign in.
 
-Email limits: Supabase's built-in email service sends only to addresses on the Supabase organization team (Organization → Team) and only 2 emails per hour. That is fine for team testing. For real owners, set up custom SMTP or send invite links from the admin business page. Login error messages and fixes are listed in [`docs/M3_TEST_LOG.md`](docs/M3_TEST_LOG.md#if-sign-in-fails-what-each-message-means).
+Email limits: Supabase's built-in email service sends only to addresses on the Supabase organization team (Organization → Team) and only 2 emails per hour. That is fine for team testing. For real owners, set up custom SMTP or use the links on the admin business page (**Owners → Invite owner** for a new owner, **New sign-in link** for an owner who already has an account). Login error messages and fixes are listed in [`docs/M3_TEST_LOG.md`](docs/M3_TEST_LOG.md#if-sign-in-fails-what-each-message-means).
 
 Owner alert texts and the **Test forwarding** button stay off for real numbers until Twilio and `SMS_TEST_ALLOWLIST` are set. Leave `SMS_LIVE` empty.
 

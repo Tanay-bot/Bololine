@@ -9,9 +9,15 @@ import { normalizeEmail } from "../auth/validation";
 import { supabaseAdmin } from "../supabase-admin";
 import { toUsE164 } from "../waitlist-schema";
 import { BUSINESS_TYPES, LANGUAGES } from "../options";
-import { inviteOwnerForBusiness } from "./invite";
+import { createSignInLink, inviteOwnerForBusiness } from "./invite";
 import { isLeadStatus } from "./leads";
-import type { CreateBusinessState, InviteOwnerState, LeadStatusState, OwnerPhoneState } from "../dashboard/action-types";
+import type {
+  CreateBusinessState,
+  InviteOwnerState,
+  LeadStatusState,
+  OwnerPhoneState,
+  SignInLinkState,
+} from "../dashboard/action-types";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TYPE_VALUES = new Set<string>(BUSINESS_TYPES.map((t) => t.value));
@@ -281,4 +287,44 @@ export async function setOwnerPhone(
   }
   revalidatePath(`/admin/businesses/${businessId}`);
   return { status: "saved", message: "Saved. Owner alert texts will go to this number." };
+}
+
+// ---------------------------------------------------------------------------
+// /admin/businesses/[id]: fresh one-time sign-in link for an owner
+// ---------------------------------------------------------------------------
+
+export async function createSignInLinkAction(
+  _prev: SignInLinkState,
+  formData: FormData,
+): Promise<SignInLinkState> {
+  const auth = await requireAdminActor();
+  if (!auth.ok) return { status: "error", message: auth.message };
+  const { admin } = auth;
+
+  const businessId = String(formData.get("businessId") ?? "");
+  if (!UUID_RE.test(businessId)) return { status: "error", message: "Unknown business." };
+  const email = normalizeEmail(formData.get("email"));
+  if (!email) return { status: "error", message: "Enter a valid email address." };
+
+  // Scope the button to owners of this business (not any team email).
+  const { data: owner, error: ownerError } = await admin
+    .from("users")
+    .select("id")
+    .eq("email", email)
+    .eq("business_id", businessId)
+    .eq("role", "owner")
+    .maybeSingle();
+  if (ownerError) return { status: "error", message: "Could not check the owner. Try again." };
+  if (!owner) return { status: "error", message: "That email is not an owner of this business. Invite them first." };
+
+  const link = await createSignInLink({ email, origin: await requestOrigin() });
+  if (!link.ok) return { status: "error", message: link.message };
+  return {
+    status: "link",
+    emailed: link.emailed,
+    url: link.url,
+    message: link.emailed
+      ? `Sign-in link emailed to ${email}. It works once and expires in one hour.`
+      : `Sign-in link created for ${email}. Resend is not set up, so copy the link and send it yourself.`,
+  };
 }
