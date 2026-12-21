@@ -12,7 +12,7 @@ describe("loginErrorResult", () => {
       expect(result.message).toMatch(/Too many attempts right now/);
     }
     expect(loginErrorResult({ status: 429, code: "over_email_send_rate_limit" }).reason).toBe(
-      "code=over_email_send_rate_limit status=429",
+      "name=none code=over_email_send_rate_limit status=429",
     );
   });
 
@@ -36,25 +36,29 @@ describe("loginErrorResult", () => {
     expect(loginErrorResult({ code: "validation_failed", status: 400 }).message).toBe("Enter a valid email address.");
   });
 
-  it("reports a setup problem for invalid or missing API keys", () => {
+  it("reports a setup problem for invalid keys, wrong hosts and unreachable projects", () => {
     for (const error of [
       { status: 401, message: "Invalid API key" },
       { status: 403, code: "no_authorization" },
       { code: "bad_jwt" },
+      { status: 0, name: "AuthRetryableFetchError", message: "Failed to fetch" },
+      { name: "AuthRetryableFetchError", message: "fetch failed" },
+      { name: "AuthUnknownError", message: "Unexpected token <" },
+      { status: 404, message: "Not Found" },
     ]) {
       expect(loginErrorResult(error).message).toBe("Sign-in is not set up yet. Please try again soon.");
     }
   });
 
-  it("falls back to a retry message for unknown or network errors", () => {
+  it("falls back to a retry message for server errors and unknown errors", () => {
     for (const error of [
-      { status: 0, message: "Failed to fetch" },
       { status: 500, code: "unexpected_failure" },
+      { status: 502 },
       {},
     ]) {
       const result = loginErrorResult(error);
       expect(result.message).toMatch(/We could not send a link to that email\. Try again in a minute\./);
     }
-    expect(loginErrorResult({ status: 0 }).reason).toBe("code=none status=none");
+    expect(loginErrorResult({}).reason).toBe("name=none code=none status=none");
   });
 });
