@@ -524,14 +524,21 @@ async function main() {
       [BIZ_A],
     ),
     optOutsSelect: await roleError(OWNER_A, "authenticated", "select count(*) from public.sms_opt_outs"),
+    userForA: await roleError(
+      OWNER_A,
+      "authenticated",
+      "insert into public.users (id, email, role, business_id) values (gen_random_uuid(), 'new-owner@example.test', 'owner', $1)",
+      [BIZ_A],
+    ),
   };
   ok(
-    "owner A cannot insert calls, phone numbers, requests or another business's catalog, and cannot read sms_opt_outs",
+    "owner A cannot insert calls, phone numbers, requests, users or another business's catalog, and cannot read sms_opt_outs",
     forbiddenInserts.catalogForB === "42501" &&
       forbiddenInserts.callForA === "42501" &&
       forbiddenInserts.phoneForA === "42501" &&
       forbiddenInserts.requestForA === "42501" &&
-      forbiddenInserts.optOutsSelect === "42501",
+      forbiddenInserts.optOutsSelect === "42501" &&
+      forbiddenInserts.userForA === "42501",
     JSON.stringify(forbiddenInserts),
   );
 

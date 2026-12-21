@@ -197,6 +197,26 @@ You need two different long random strings:
 
 ---
 
+## After Milestone 3: turn on dashboard sign-in
+
+The owner dashboard and admin area use Supabase Auth email links. Do these once:
+
+1. In Supabase, open **Authentication → URL Configuration**.
+   - **Site URL:** `https://bololine.vercel.app` (you already set this).
+   - **Redirect URLs:** click **Add URL** and add both:
+     - `https://bololine.vercel.app/**`
+     - `http://localhost:3000/**`
+   - Click **Save**. (The Site URL alone is not enough; links to `/auth/callback` are checked against the Redirect URLs list.)
+2. In Supabase, open **Settings → API Keys** and copy the **publishable** key (`sb_publishable_…`; on older projects, the legacy `anon` key).
+3. In Vercel → **Settings → Environment Variables**, add (type **Config**, not Secret):
+   - `NEXT_PUBLIC_SUPABASE_URL` = your Project URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = the publishable key
+   Then **Redeploy**.
+4. Add people from the project folder (`npm run bootstrap:user -- --email <email> --role team_admin`, or `--role owner --business "Spice Garden"`).
+5. Open `https://bololine.vercel.app/login` and sign in with the email.
+
+---
+
 ## Troubleshooting
 
 | What you see | Most likely cause | Fix |
@@ -209,5 +229,8 @@ You need two different long random strings:
 | The sitemap still shows `localhost` | `NEXT_PUBLIC_SITE_URL` was added without a redeploy, or has a typo | Fix it, then Redeploy |
 | The cron job returns **401** | `CRON_SECRET` is missing or wasn't redeployed | Add it, then Redeploy |
 | The Supabase project shows **"Paused"** | No activity for about a week, before the cron job was set up | Click **Restore project** in Supabase; the daily cron job prevents it from happening again |
+| Sign-in email does not arrive | Supabase's built-in email is rate-limited | Wait a minute and try again; check Supabase → Authentication → Logs |
+| Login page says "Sign-in is not set up yet" | `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_ANON_KEY` is missing in Vercel, or you did not redeploy | Add both and Redeploy |
+| Opening the sign-in link shows "not on the BoloLine list yet" | That email has no `public.users` row | Run `npm run bootstrap:user` for that email, or invite the owner from the admin business page |
 
 If you're stuck, send the developer (or an AI helper) the **error text and a screenshot with the keys blurred**, never the keys themselves.

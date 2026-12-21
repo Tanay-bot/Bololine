@@ -12,6 +12,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import type { OwnerAlertInput } from "../sms/owner-alert";
 import type { ServerLogger } from "../server-logger";
 import { cleanToken, normalizeLanguageCode } from "../text";
 import { toUsE164 } from "../waitlist-schema";
@@ -41,6 +42,11 @@ export type ToolRequestDeps = {
   /** TOOL_WEBHOOK_SECRET. May arrive with stray quotes or angle brackets from a paste. */
   toolSecret: string | undefined;
   logger?: ServerLogger;
+  /**
+   * Owner alert text (Milestone 3.5). Optional: a failure here never fails the
+   * tool call, and tests that do not pass it skip alerting.
+   */
+  notifyOwner?: (alert: OwnerAlertInput) => Promise<unknown> | void;
 };
 
 function json(status: number, body: Record<string, unknown>): Response {
@@ -279,6 +285,27 @@ export function createToolRequestHandler(deps: ToolRequestDeps) {
       }
       logger.error(`[tools] ${tool}: saving the request failed: ${inserted.error.message}`);
       return json(500, { ok: false, error: "database_error", message: DB_ERROR_MESSAGE });
+    }
+
+    // Owner alert text (M3.5). Best effort: the request is already saved, and
+    // the allowlist gate lives in src/lib/sms, so no real caller is ever texted.
+    const requestId = (inserted.data as { id?: unknown } | null)?.id;
+    if (deps.notifyOwner && typeof requestId === "string" && requestId) {
+      try {
+        await deps.notifyOwner({
+          businessId: parsed.common.businessId,
+          requestId,
+          kind: parsed.kind,
+          callerName: parsed.common.callerName,
+          callbackNumber: parsed.common.callbackNumber,
+          urgent: parsed.urgent,
+          details: parsed.details,
+        });
+      } catch (err) {
+        logger.error(
+          `[tools] ${tool}: owner alert failed: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
     }
 
     return json(200, { ok: true, message: confirmationFor(parsed) });

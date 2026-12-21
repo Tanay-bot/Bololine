@@ -158,6 +158,21 @@ async function handleCall(
     return json(500, { ok: false, error: "database_error" });
   }
 
+  // A forwarding test (M3.3) places a call from the BoloLine number to the
+  // owner's phone. When the carrier forwards it back, the agent answers and
+  // the call arrives with the BoloLine number as both the caller and the
+  // called number. That marks the forwarding test as done.
+  if (event.callerNumber && event.calledNumber && event.callerNumber === event.calledNumber) {
+    const mark = await db
+      .from("phone_numbers")
+      .update({ forwarding_tested_at: new Date().toISOString() })
+      .eq("business_id", businessId)
+      .eq("e164_number", event.calledNumber);
+    if (mark.error) {
+      logger.error(`[webhook] forwarding_tested_at update failed: ${mark.error.message}`);
+    }
+  }
+
   // Link requests to the call. Only rows whose call_id is still null are
   // touched, so a replay changes nothing.
   const linkResult = await db

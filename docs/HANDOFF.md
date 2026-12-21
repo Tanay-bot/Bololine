@@ -42,14 +42,14 @@ These come from the team's build spec. Breaking one can cost real money, reach r
 |---|---|---|
 | 1. Website live | Dec 20 | ✅ **Done and verified Dec 19.** 13 pages; waitlist saves to Supabase (tested live); cookie-free tracking; daily keep-alive cron. Mobile Lighthouse 93–97 live, accessibility 100. |
 | 2. Demo agent on a real number | Dec 27 | 🟡 **In progress (Dec 20).** Built and tested: core data model, voice adapter, prompt builder, sync script, Spice Garden seed, post-call webhook and server tools (see `README.md`, `docs/M2_TEST_LOG.md`). Left: the language spike (M2.0, needs a human), syncing the agent to the ElevenLabs account, the Twilio number (M2.8, needs D6), live calls (M2.9) and audio (M2.10). |
-| 3. Multi-tenant + dashboard | Jan 3 | ⬜ Not started |
+| 3. Multi-tenant + dashboard | Jan 3 | 🟡 **In progress (Dec 21).** Built and tested in code: auth (email magic link), owner dashboard (calls, call transcript, inbox, business editor with agent sync, setup with carrier forwarding and Test forwarding), admin (businesses, add business from type template, owner invites, leads), owner alert texts behind `SMS_TEST_ALLOWLIST`, and `npm run bootstrap:user`. Unit tests, lint, production build and local DB tests pass; first users bootstrapped in Supabase. Left: live sign-in check (needs Supabase Redirect URLs + `NEXT_PUBLIC_*` vars in Vercel), Twilio number + allowlist for real texts and the forwarding test, two-owner live RLS check. See `docs/M3_TEST_LOG.md`. |
 | 4. Caller texts | Jan 17 | ⬜ Not started. **Blocked on A2P 10DLC registration, which must start ASAP** (§6). |
 | 5. Reports + pitch numbers | Jan 31 | ⬜ Not started |
 | 6. Booth-ready | Feb 15 | ⬜ Not started |
 
 **Done so far, in detail:**
 - **Next.js 16.5 app** (App Router, TypeScript, Tailwind 4, `cacheComponents: true`). Every marketing page is statically prerendered.
-- **Pages:** `/`, `/how-it-works`, `/pricing`, `/restaurants`, `/salons`, `/auto-shops`, `/tutoring`, `/faq`, `/about`, `/get-started`, `/login` (a placeholder until M3), `/privacy`, `/terms` (drafts marked "to be reviewed by an adult"), and a 404.
+- **Pages:** `/`, `/how-it-works`, `/pricing`, `/restaurants`, `/salons`, `/auto-shops`, `/tutoring`, `/faq`, `/about`, `/get-started`, `/login` (real email sign-in since M3), `/privacy`, `/terms` (drafts marked "to be reviewed by an adult"), and a 404. M3 adds `/dashboard` (calls, inbox, business, setup), `/dashboard/calls/[id]`, `/admin`, `/admin/businesses/new`, `/admin/businesses/[id]` and `/admin/leads`.
 - **Design system "night"**: tokens, three web fonts, about 25 UI components and 7 motion primitives, documented in `docs/DESIGN_SYSTEM.md` and the live manual at `/styleguide`. It was built by a 10-agent swarm (`docs/SWARM_PLAN.md` has the decision log).
 - **Waitlist** (`src/components/WaitlistForm.tsx` → server action `src/lib/waitlist-action.ts`):
   - zod validation and US phone → E.164
@@ -373,7 +373,7 @@ Write SQL tests: as owner A, `select` from calls returns only A's rows; insert i
   - create a business from a **type template** (`src/lib/agent/templates.ts`: default FAQs and catalog categories per type, the greeting style and which tool to use)
   - assign a phone number: pick an unassigned row, or enter one bought manually; **buying through the API needs the human's approval each time**
   - create the agent (`syncAgent`)
-  - invite the owner by email: create the `users` row, then send the magic link via `supabase.auth.admin.inviteUserByEmail`
+  - invite the owner by email: create the `users` row, then send the sign-in link. Implemented with `auth.admin.generateLink` (invite, fallback magic link) and our own `/auth/callback?token_hash=…` link verified with `verifyOtp` (see `src/lib/admin/invite.ts`; `inviteUserByEmail` returns hash tokens a server callback cannot read). Resend is optional: without it, the admin sees the link to copy and send.
 - `/admin/businesses/[id]`: the same editors as the owner, plus status (setup / live / paused) and plan (founding / standard).
 - `/admin/leads`: `waitlist_leads` with a status dropdown (new, contacted, demo_booked, signed, lost).
 

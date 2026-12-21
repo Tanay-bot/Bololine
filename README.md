@@ -64,7 +64,10 @@ All of them are listed in [`.env.example`](.env.example). Put real values in `.e
 | `TOOL_WEBHOOK_SECRET` | the server tools | Any long random string. ElevenLabs sends it in the `x-bololine-tool-secret` header. |
 | `TOOL_BASE_URL` | the server tools | Optional. Where ElevenLabs calls the tools; defaults to `https://bololine.vercel.app` |
 | `VOICE_PLATFORM` | the phone agent | Optional. Default `elevenlabs` |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | importing the phone number (M2.8) and texts (M4) | Not needed until the Twilio number is bought |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | owner dashboard and admin sign-in (M3) | Same project URL, plus the **publishable** key (`sb_publishable_…` from Settings → API Keys). Safe in the browser; never the secret key. Redeploy after adding. |
+| `SMS_TEST_ALLOWLIST` | owner alert texts and the Test forwarding call (M3) | Comma-separated team phones in `+1XXXXXXXXXX` form: the owner alert phone and the owner's business number for the forwarding test. Every other number is blocked and logged. |
+| `SMS_LIVE` | real caller texts (M4) | Leave empty until texting registration is approved. Only `true` turns the allowlist off. |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | the Twilio number (M2.8), the forwarding test call and texts (M3/M4) | Leave empty to disable those features. Not needed until the Twilio number is bought |
 
 In production, if Supabase isn't configured, the form refuses sign-ups instead of silently dropping them.
 
@@ -114,6 +117,24 @@ bash scripts/db/local-test.sh   # Local PostgreSQL: migrations, RLS, constraints
 
 See [`docs/M2_TEST_LOG.md`](docs/M2_TEST_LOG.md) for the test plan and the live-call checklist, and [`docs/M2_LANGUAGE_SPIKE.md`](docs/M2_LANGUAGE_SPIKE.md) for the six-language browser check (not run yet).
 
+## Milestone 3: owner dashboard, admin and owner alerts (built, needs live checks)
+
+Sign-in, the owner dashboard (`/dashboard`), the team admin area (`/admin`) and owner alert texts are in the repo. Full test notes and the live checklist: [`docs/M3_TEST_LOG.md`](docs/M3_TEST_LOG.md).
+
+Set up sign-in on the live site:
+
+1. In Supabase → **Authentication → URL Configuration**, keep the Site URL as `https://bololine.vercel.app` and add both **Redirect URLs**: `https://bololine.vercel.app/**` and `http://localhost:3000/**`.
+2. In Vercel → **Settings → Environment Variables**, add `NEXT_PUBLIC_SUPABASE_URL` (the project URL) and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the publishable key, `sb_publishable_…`), then **redeploy**.
+3. Add the first people (safe to run again):
+   ```bash
+   npm run bootstrap:user -- --email tanaychatwani@gmail.com --role team_admin
+   npm run bootstrap:user -- --email motivationaldailybest@gmail.com --role owner --business "Spice Garden"
+   ```
+   Add `--print-link` to also print a one-time sign-in link. For an owner, add `--phone +1XXXXXXXXXX` to set the phone that gets owner alert texts (the team admin can change it later on the business page).
+4. Sign in at `/login` with the email; open the link in the same browser. Team admins land on `/admin`, owners on `/dashboard`. Only emails on the `users` table can sign in.
+
+Owner alert texts and the **Test forwarding** button stay off for real numbers until Twilio and `SMS_TEST_ALLOWLIST` are set. Leave `SMS_LIVE` empty.
+
 ## Project layout
 
 ```
@@ -122,11 +143,20 @@ src/app/styleguide/        internal design manual (noindex): every component and
 src/app/api/track/         page-view and demo-tap counter (cookie-free)
 src/app/api/webhooks/elevenlabs/  post-call webhook (signature check, idempotent save)
 src/app/api/tools/[tool]/   server tools: take_message, request_booking, request_order
+src/app/auth/callback/     sign-in callback (magic link code and invite token_hash)
+src/app/(dashboard)/       owner dashboard (/dashboard/*) and admin (/admin/*) pages
+src/lib/supabase/          Supabase clients for server, browser and proxy (session refresh)
+src/lib/auth/              viewer lookup, role guards, sign-in actions and redirects
+src/lib/dashboard/         dashboard helpers and Server Actions (requests, business editor, forwarding)
+src/lib/admin/             admin actions: create business, invite owner, leads
+src/lib/sms/               sendSms (Twilio), owner alert templates and notifyOwnerAlert
+src/components/dashboard|admin|auth/   dashboard, admin and login UI
 src/lib/voice/             voice adapter (ElevenLabs): agents, keys, webhook check, parser
 src/lib/agent/prompt.ts    builds the agent prompt and first message from the business facts
 src/lib/webhooks/          post-call webhook logic (testable, no server-only import)
 src/lib/tools/             server tool auth, validation and request rows
 scripts/sync-agent.ts      creates or updates a business's agent (npm run sync:agent)
+scripts/bootstrap-user.ts  adds a person to the team (npm run bootstrap:user)
 src/components/ui/         design system: buttons, call card, live hero, header, footer…
 src/components/motion/     animation pieces: script morph, waveform, night map, stat fills…
 src/components/home|industry|story|conversion/   page-specific sections
@@ -141,6 +171,7 @@ supabase/migrations/       database SQL
 supabase/seed/             Spice Garden demo seed (spice_garden.sql)
 docs/HANDOFF.md            START HERE: status + everything left to build (for agents)
 docs/M2_TEST_LOG.md        M2 test plan and results; docs/M2_LANGUAGE_SPIKE.md: six-language check
+docs/M3_TEST_LOG.md        M3 test results, live checklist and sign-in setup
 docs/SETUP_SUPABASE_AND_SECRETS.md  very specific Supabase + secrets setup
 docs/DEPLOY.md             deploy guide
 docs/BUILD_PLAN.md         milestones, risks, open decisions

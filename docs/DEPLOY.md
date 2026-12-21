@@ -93,6 +93,27 @@ openssl rand -hex 32
 5. Optional: test speed at **pagespeed.web.dev** with your link. Mobile performance should be about 90 or higher.
 6. Delete your test row in Supabase (or set its `status` to `lost`) so it doesn't count as a real lead.
 
+## Step 6: Owner dashboard sign-in (Milestone 3)
+
+Do this once, after the site is live.
+
+1. In Supabase, open **Authentication → URL Configuration**:
+   - **Site URL:** `https://bololine.vercel.app`
+   - **Redirect URLs:** add `https://bololine.vercel.app/**` and `http://localhost:3000/**`, then **Save**.
+2. In Vercel → **Settings → Environment Variables**, add:
+   - `NEXT_PUBLIC_SUPABASE_URL` = the Supabase Project URL (same as `SUPABASE_URL`).
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = the **publishable** key (`sb_publishable_…` from Supabase **Settings → API Keys**, or the legacy `anon` key). Never the secret key.
+   - `SMS_TEST_ALLOWLIST` = team phone numbers in `+1XXXXXXXXXX` form, separated by commas. Leave `SMS_LIVE` unset for now.
+   - Then **Redeploy** (Deployments → ⋯ → Redeploy).
+3. Add the first people from the project folder (needs `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`):
+   ```bash
+   npm run bootstrap:user -- --email tanaychatwani@gmail.com --role team_admin
+   npm run bootstrap:user -- --email motivationaldailybest@gmail.com --role owner --business "Spice Garden"
+   ```
+4. Open `https://bololine.vercel.app/login`, enter the email, and open the link in the same browser.
+
+To set an owner's alert text phone at the same time, add `--phone +1XXXXXXXXXX` to the owner command. The team admin can also change it later under **Admin → business → Owners**.
+
 ## If something goes wrong
 
 | What you see | Fix |
@@ -102,6 +123,9 @@ openssl rand -hex 32
 | The cron job shows 401 | `CRON_SECRET` isn't set in Vercel. Add it and redeploy. |
 | No alert emails | Check the Resend dashboard's logs. `TEAM_NOTIFY_EMAIL` must be the address you signed up to Resend with. |
 | The build fails | Open the failed deployment's **Build Logs**, copy the red error lines (never any keys), and send them to the developer. |
+| Sign-in email does not arrive | Supabase built-in email is rate-limited. Wait a minute and try again; check Supabase → Authentication → Logs. |
+| "That email is not on the BoloLine list yet" | Run `npm run bootstrap:user` for that email, or open the invite link the team sent. |
+| The sign-in link says it is expired or already used | Request a new link from `/login` and open it in the same browser that asked for it. |
 
 ## Good to know
 
